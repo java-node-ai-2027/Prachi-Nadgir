@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Geolocation API</title>
+</head>
+
+<body>
+  <video width="200px" height="400px" controls loop poster="E:\JS\image2.jpg">
+    <source src="E:\JS\video1.mp4" type="video/mp4">
+  </video>
+  <audio width="200px" height="200px" controls loop>
+    <source src="E:\JS\audio1.mp3" type="audio/mp3">
+  </audio>
+  <h1>Playing video using embed tag</h1>
+  <embed src="video1.mp4" type="video/mp4" width="300" height="200">
+  </embed>
+  <h1>Playing audio using embed tag</h1>
+  <embed src="audio.mp3" type="audio/mp3" width="200px" height="25px">
+  </embed>
+  <!-- <p>Here is an embedded PDF document:</p> -->
+  <!-- <object data="html/pdf/index.pdf" type="application/pdf" width="300" height="200">
+  </object> -->
+
+  <!-- wav => waveform audio file format -->  
+   <main>
+      <article>
+         <h2>Understanding the HTML Article Tag</h2>
+         <p>
+            Posted on <time datetime="2026-03-12">
+            Dec 3rd 2026</time> by Farhan
+         </p>
+         <p>
+            The article tag is commonly used for content 
+            such as blog posts, news articles, and user 
+            comments.
+         </p>
+         <p>
+            Lorem ipsum dolor sit amet, consectetuer a
+            cing elit. Aenean commodo ligula eget dolor. 
+            Aenean massa. Cum sociis natoque penatib
+            magnis dis parturient montes, nascet
+            mus. Donec quam felis, ultric
+      </article>
+      <aside>
+         <h2>Related Articles</h2>
+         <ul>
+            <li>
+               <a href="/html/index.htm">
+                  HTML Tutorial
+               </a></li>
+            <li>
+               <a href="/css/index.htm">
+                  CSS Tutorial
+               </a></li>
+            <li>
+               <a href="/python/index.htm">
+                  Python Tutorial
+               </a></li>
+         </ul>
+      </aside>
+   </main>
+   <h1>HTML Form Example</h1>
+  <form>
+    <!-- Text Input -->
+    <label for="name"><strong>Name:</strong></label>
+
+    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+     <label for="email"><strong>Email:</strong></label>
+    <input type="email" id="email" placeholder="Enter your email!" autofocus>
+    <br/><br/>
+
+    <!-- Radio Buttons -->
+    <label><strong>Gender:</strong></label>
+    <input type="radio" id="male" name="gender" value="male">
+    <label for="male">Male</label>
+    <input type="radio" id="female" name="gender" value="female">
+    <label for="female">Female</label>
+    <br/><br/>
+
+    <!-- Checkboxes -->
+    <label><strong>Hobbies:</strong></label>
+    <input type="checkbox" id="reading" name="hobbies" value="reading">
+    <label for="reading">Reading</label>
+    <input type="checkbox" id="traveling" name="hobbies" value="traveling">
+    <label for="traveling">Traveling</label>
+    <input type="checkbox" id="sports" name="hobbies" value="sports">
+    <label for="sports">Sports</label>
+    <br/><br/>
+
+     <select name = "dropdown">
+         <option value = "JNA" selected>JNA</option>
+         <option value = "JNI">JNI</option>
+         <option value = "Java Core">Java Core</option>
+      </select>
+
+    <!-- Submit Button -->
+    <button type="submit">Submit</button>
+  </form>
+
+
+  <h1> Form Validation</h1>
+  <fieldset>
+   <legend> Form Validation</legend>
+    <form >
+         <label for="Name">Name</label>
+         <input type="name" placeholder="Enter Your Name" id="Name">
+          <label for = "Email">Email</label>
+          <input type="email" placeholder="Enter your email" id="Email">
+           <label for = "age">Age</label>
+          <input type="number" placeholder=" Age" min = 18 max = 120 id = "age">
+             <label for = "un">Username</label>
+          <input type="name" placeholder="Enter your Username" minlength="8" maxlength="13" pattern="[a-zA-Z0-9]+" id="un" required>
+          <button type="submit">Submit</button>
+
+      </form>
+  </fieldset>
+
+  <header> <!--introductory and navigational parts included -->
+    <div>
+      <h1>This is all about header tag</h1>
+      <h3>Simply easy learning!</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus nostrum quaerat molestias cumque quos aliquam architecto magni nulla! Incidunt, recusandae.</p>
+    </div>
+    <nav>
+      <h1>This is about nav tag</h1>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#"> HTML</a></li>
+        <li><a href="#">CSS</a></li>
+        <li><a href="#">Python</a></li>
+        <li><a href="#"> Javascript</a></li>
+       </ul>
+    </nav>
+  </header>
+  <h1>This is about section tag</h1>
+      <section>Section 1</section>
+      <section>Section 2</section>
+      <section>Section 2</section>
+
+       <footer>
+      <p>© 
+         2026 Iconfig. All rights reserved.
+      </p>
+      <div class="social-media">
+         <a href="#">Facebook</a>
+         <a href="#">Twitter</a>
+         <a href="#">Instagram</a>
+         <a href="#">LinkedIn</a>
+      </div>
+   </footer>
+
+<canvas id="myCanvas" width="200" height="100" style="border:1px solid black;"></canvas>
+<svg width="100" height="100">
+  <circle cx="50" cy="50" r="40" stroke="black" stroke-width="3" fill="red" />
+</svg>
+
+
+  <h1>Geolocation API Demo</h1>
+  <div id="output">Click a button to detect your location.</div>
+  <br>
+  <button onClick="getCurrentLoc()">Get Current location</button>
+  <button onClick="continuousTracking()">Start Tracking</button>
+  <button onClick="stopTracking()">Stop Tracking</button>
+
+  <a href="#" target="_blank">View on Google Maps</a>
+
+
+
+
+
+  <script src="scripts.js"></script>
+</body>
+
+</html>
+
+</body>
+
+</html>
