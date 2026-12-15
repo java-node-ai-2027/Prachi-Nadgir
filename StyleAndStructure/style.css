@@ -1,0 +1,374 @@
+*{
+    margin : 0;
+    padding : 0 ;
+    box-sizing: border-box;
+}
+html,body{
+    height : 100%;
+    width : 100%;
+}
+#para1{
+    color:aquamarine;
+    border: 2px solid green;
+    background-color: black;
+}
+.para2{
+    color:chartreuse;
+    border: 2px solid blueviolet;
+    background-color: black;
+}
+#main{
+    width:50%;
+    height:50%;
+    background-image: url(\image2.jpg);
+    background-size: cover;
+    background-position: top;
+    margin: 100px;
+    padding:50px;
+}
+#car1{
+height: 120px;
+width: 100px;
+background-color: blueviolet;
+/* position: absolute; */
+}
+#car2{
+height: 90px;
+width: 110px;
+background-color: rgb(43, 226, 107);
+/* position:absolute; */
+}
+#car3{
+height: 110px;
+width: 130px;
+background-color: rgb(213, 85, 25);
+}
+#box{
+    height: 400px;
+width: 500px;
+background-color: black;
+position: relative;
+}
+#small{
+    position: absolute;
+    left: 40%;
+    height:100px;
+    width:100px;
+    background-color: aquamarine;
+}
+#container{
+    height: 500px;
+width: 500px;
+background-color: rgba(121, 109, 109, 0.203);
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+}
+#box1{
+    height: 100px;
+width: 100px;
+background-color: rgb(169, 10, 10);}
+#box2{
+    height: 100px;
+width: 100px;
+background-color: rgb(45, 177, 12);}
+#box3{
+    height: 100px;
+width: 100px;
+background-color: rgb(188, 15, 139);}
+/* Relative - always make the position relative for the parent element , absolute -  make the position absolute for the element   */
+div input[type="text"]{
+    background-color: pink;
+}
+[title~="flower"]{
+    border: 5px solid green;
+    width : 100px;
+    height: 100px;
+}
+[class|="top"] {
+  background-color: yellow;
+}
+div[class^="test"] {
+  background: salmon;
+}
+div[class$="test"] {
+  background: rgb(114, 239, 250);
+}
+div[class*="test"] {
+  background: rgb(21, 220, 157);
+}
+.container1 {
+  border: 2px solid green;
+  background-color: beige;
+  font-family: monospace;
+  font-size: 20px;
+  & > a {
+    color: green;
+    &:hover {
+      color: white;
+      background-color: salmon;
+    }
+  }
+}
+div[class="attr1"]>p{
+    border: 2px solid yellow;
+    width:100px;
+    height:100px;
+}
+div[class="attr2"] p{
+    border: 2px solid rgb(111, 0, 255);
+    background-color: coral;
+    font-weight: bolder;
+}
+div[class="attr3"]+p{
+    border:2px solid blue;
+    background-color: burlywood;
+    font-weight: bolder;
+}
+div[class="attr4"],p{
+    border:2px solid rgb(7, 176, 75);
+    background-color: rgb(186, 11, 58);
+    font-weight: bolder;
+}
+div[class="attr5"]~p[class="ssc"]{
+      border:2px solid rgb(7, 120, 176);
+    background-color: rgb(106, 87, 92);
+    color: gold;
+    font-weight: bolder;
+}
+a:active {
+  background-color: yellow;
+}
+a:any-link {
+  background-color: yellow;
+  color: maroon;
+}
+a:hover, a:active {
+  font-size: 150%;
+}
+input:autofill {
+  border: 2px solid salmon;
+}
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+input:checked {
+  outline: 1px solid red;
+}
+div[class="attr6"]::after{
+    content: " Yes, I got it. ";
+}
+div[class="attr7"]::before{
+    content: " U know what ";
+}
+ul.custom-list {
+            list-style-type: square;
+            list-style-position: inside;
+            background-color: #f4f6f9;
+            padding: 15px;
+            width: 300px;
+            border-left: 4px solid #0778b0;
+        }
+
+        ul.custom-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        table.data-table {
+            width: 100%;
+            max-width: 600px;
+            border-collapse: collapse; /* Merges double borders */   
+            margin-top: 20px;
+        }
+
+        table.data-table th,
+        table.data-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        table.data-table th {
+            background-color: #0778b0;
+            color: white;
+        }
+        table.data-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        table.data-table tr:hover {
+            background-color: #dceefc;
+        }
+        .parent1{
+            width:500px;
+            height:500px;
+            background-color: crimson;
+            font-size:20px
+        }
+        .units{
+            width:1rem;
+            height:1rem;
+            background-color: aqua;
+        }
+/* first-child,nth-child(),nth-last-child() ,last-child*/
+/* ::file-selector-button,::first-letter,::first-line */
+
+nav{
+      display:flex;
+       justify-content: center;
+        align-items: center;
+        background-color: hotpink;
+        width : 100%;
+    height : 50px;
+    gap:150px;
+    font-family: monospace; 
+    
+    /* width : 100%;
+    height : 50px;
+    background-color: hotpink;
+    justify-content: center;
+    align-items: center;
+    gap: 120px;
+    font-family: monospace; */
+   }
+
+   .container2{
+    border: 3px solid black;
+    display:grid;
+    grid-template-columns: [first]120px [second]100px;
+    /* grid-template-rows: 100px 100px 100px; */
+    /* repeat property - repeat(4,1fr),repeat(4,minmax(100px,1fr)*/
+     /* row-gap:3 ; col-gap:3
+    unit we use for grids is fr*/
+   }
+   /* if your container is larger than the grid inside the container then that time you can use justify-content and align-content */
+   .item{
+    border: 2px solid red;
+    height:55px ;
+    /* width:55px; */
+    font-family: monospace;
+    font-weight: bolder;
+    font-size: larger;
+    text-align: center;
+    padding-top: 15px;
+    
+    /* justify-items,align-items */
+   }
+   .item-4,.item-2{
+    /* grid-column:1/2;    */
+    /* grid-column-start: 1;
+    grid-column-end: 2; */
+    /* grid-row-start:1;
+    grid-row-end:2;*/
+    /* grid-row:1/2; */
+   }
+    .container3{
+    border: 3px solid black;
+    display:grid;
+    grid-template-areas: "nav nav nav"
+                        "aside article article "
+                        "section section section"
+                        " footer footer footer";
+   }
+   .item-11{
+    grid-area: nav;
+    background-color: chartreuse;
+   }
+    .item-22{
+    grid-area: aside;
+    background-color: rgb(188, 201, 8);
+   }
+    .item-33{
+    grid-area: article;
+    background-color: rgb(7, 139, 239);
+   }
+    .item-44{
+    grid-area: section;
+    background-color: rgb(0, 255, 242);
+   }
+   .item-55{
+     grid-area: footer;
+    background-color: rgb(255, 0, 174);
+   }
+.mediaq {
+    display: flex;
+    background-color: deeppink;
+    height: 60px;
+}
+
+img {
+    width: 60px;
+    height: 60px;
+    
+}
+
+.medium1 {
+    display: flex;
+    background-color: deeppink;
+    font-family: cursive;
+    font-size: 20px;
+    font-weight: 900;
+    justify-content: space-evenly;
+    align-items: center;
+    flex: 1;
+}
+
+.medium2 {
+    display: none;
+}
+
+@media screen and (max-width: 700px) and (min-width: 550px) {
+    .medium1 {
+        display: none;
+    }
+
+    .medium2 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-left: auto;
+    }
+}
+.mediabox{
+width:200px;
+height:200px;
+background-color: firebrick;
+}
+@media (min-width:800px){
+    .mediabox{
+width:200px;
+height:200px;
+border-radius:50%;
+background-color: rgb(34, 34, 178);
+}
+}
+.sb {
+    background-color: darkorchid;
+    width: 200px;
+    height: 100px;
+    /* visibility:visible; */
+    /* visibility: hidden; */
+    /* visibility: collapse; */   /*usually go with styling the table*/
+    /* overflow: visible; */
+    /* overflow:hidden; */
+    /* overflow:scroll; */
+    /* overflow:auto; */
+    /* overflow:x;
+    overflow:y; */
+    
+}
+.img1 {
+    width: 150px;
+    height: 150px;
+    /* float: left; */
+    float:right;
+    margin-right: 10px;
+}
+.para1{
+    background-color: gold;
+}
+/* clear property is also there to prevent float */
