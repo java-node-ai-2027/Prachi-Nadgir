@@ -413,8 +413,8 @@ function getData(dataId) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       console.log("data", dataId);
-      resolve("success");
-      // reject("error")
+      //resolve("success");
+      reject("error")
     }, 2000);
   });
 }
@@ -598,6 +598,130 @@ console.log(myArr2)
 
 
 let myArr3 = [6,12,18,24,30,36]
-let myArr4 = myArr3.map((val)=>val/6).filter((val)=>val%2==0).reduce((acc, val) => acc + val, 0)
+let myArr4 = myArr3.map((val)=>val/6).filter((val)=>val%2!=0).reduce((acc, val) => acc + val, 0)
 console.log(myArr4)
 
+
+//JS Maps  -> have size property,keys can be any datatype directly iterable
+// const ch = new Map();
+// ch.set('A',100);
+// ch.set('B',200);
+// ch.set('C',600);
+
+// console.log(ch)
+
+const ch = new Map([
+  ['A',100],['B',200],['C',300]
+])
+console.log(ch)
+
+
+ch.set('D',800);
+ch.set('D',900);
+ch.get('D')// returns its value
+
+const chh = new Map([['A',100],
+['B',200],
+['C',600]]);
+console.log(chh)
+let t1 = ""
+// chh.forEach((value,key)=>{
+//   t1 += key + ' = ' + value 
+// })
+console.log(t1)
+
+// for(const ele of chh.entries()){
+//   t1 += ele;
+// }
+// console.log(t1)
+
+// for(const ele of chh.values()){
+//   t1+=ele;
+// }
+// console.log(t1)
+
+for(const ele of chh.keys()){
+  t1+=ele;
+}
+console.log(t1)
+
+//object as key  
+const colors = {name:"green"}
+const series = {name:"from"}
+const song = {name:"abcdefg"}
+const ls = new Map()
+ls.set(colors,200);
+ls.set(series,5)
+ls.set(song,1)
+console.log(ls)
+
+//maps method  
+console.log(ch.size)
+ch.delete('D')
+console.log(ch.size)
+ch.clear();
+console.log(ch.size)
+console.log(ch.has('D'));
+
+let s3 = "200.78";
+strFLO=parseFloat(s3)
+let s ="100";
+strInt=parseInt(s);
+console.log(s,s3);
+console.log(typeof(strFLO),typeof(strInt))
+
+
+
+
+// console.log(acc);
+// console.log(acc1)
+// console.log(acc2)
+// var acc = 10;
+// let acc1 = 20;
+// const acc2 = 30;
+
+// greetings();
+// function greetings(){
+//   console.log("hi");
+  
+// }
+// funct()
+// let funct = ()=>{
+//   return
+// }
+
+const fruitss = [
+  {name:"apples", quantity:300},
+  {name:"bananas", quantity:500},
+  {name:"oranges", quantity:200},
+  {name:"kiwi", quantity:150}
+];
+
+function myCallback({ quantity }) {
+  return quantity > 200 ? "ok" : "low";
+}
+
+const res1 = Map.groupBy(fruitss, myCallback);
+console.log(res)
+
+let text2 ="These fruits are Ok:";
+for (let x of res1.get("ok")) {
+  text2 += x.name + " " + x.quantity 
+}
+text2 += "These fruits are low: ";
+for (let x of res1.get("low")) {
+  text2 += x.name + " " + x.quantity 
+}
+console.log(text2)
+// event loop  
+console.log("1. Sync Start");
+
+setTimeout(() => {
+  console.log("2. setTimeout (Macrotask)");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("3. Promise (Microtask)");
+});
+
+console.log("4. Sync End");
