@@ -601,6 +601,3 @@ let myArr3 = [6,12,18,24,30,36]
 let myArr4 = myArr3.map((val)=>val/6).filter((val)=>val%2==0).reduce((acc, val) => acc + val, 0)
 console.log(myArr4)
 
-//JS Math  
-console.log(Math.E,Math.PI,Math.SQRT2 ,Math.SQRT1_2, Math.LN2,Math.LN10 ,Math.LOG2E,Math.LOG10E )  
-console.log(Math.round(3.3),Math.ceil(7),Math.floor(7.8),Math.trunc(8.9),Math.pow(8,2),Math.min(100,-45,89,20,11),Math.max(200,89,23,11,90),Math.sign(-8),Math.sqrt(67),Math.random(),Math.abs(9.0))

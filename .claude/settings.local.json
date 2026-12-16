@@ -1,7 +1,0 @@
-{
-  "enabledPlugins": {
-    "superpowers@anthropic-plugin-directory": true,
-    "frontend-design@anthropic-plugin-directory": true,
-    "design@anthropic-plugin-directory": true
-  }
-}
