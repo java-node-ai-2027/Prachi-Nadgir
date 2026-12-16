@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Patient Care Platform for RPM + CCM | Medarch</title>
+<meta name="description" content="Medarch: AI-powered remote patient care platform at $3/patient/month. RPM and CCM in one platform.">
+<link rel="icon" href="assets/images/brand/medarch-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Medarch home"><img src="assets/images/brand/medarch-logo-green.svg" alt="Medarch" width="175" height="40"></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#platform">Platform</a><a href="#testimonials">Testimonials</a><a href="#features">Features</a><a href="#dashboard">Dashboard</a><a href="#revenue">Revenue</a><a href="#devices">Devices</a><a href="#ehr">EHR Integrations</a><a href="#specialties">Specialties</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="head-cta">
+      <button class="btn btn--primary btn--sm" data-open="trial">Start Your 30-Day Free Trial</button>
+      <button class="btn btn--ghost btn--sm" data-open="demo">Book Free Demo</button>
+    </div>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="m-nav"><span data-icon="menu"></span>Menu</button>
+  </div>
+  <nav class="m-nav" id="m-nav" aria-label="Primary mobile">
+    <a class="nl" href="#platform">Platform</a><a class="nl" href="#testimonials">Testimonials</a><a class="nl" href="#features">Features</a><a class="nl" href="#dashboard">Dashboard</a><a class="nl" href="#revenue">Revenue</a><a class="nl" href="#devices">Devices</a><a class="nl" href="#ehr">EHR Integrations</a><a class="nl" href="#specialties">Specialties</a><a class="nl" href="#faq">FAQ</a>
+    <button class="btn btn--primary" data-open="trial">Start Your 30-Day Free Trial</button>
+    <button class="btn btn--ghost" data-open="demo">Book Free Demo</button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1 id="h1">Still Monitoring Patients Manually?</h1>
+        <p class="sub">AI-Powered Remote Patient Care Platform at <strong>$3/Patient/Month</strong></p>
+      </div>
+      <div>
+        <ul class="points">
+          <li><span data-icon="check"></span><span>20 Care Minutes Logged for You, No Manual Tracking</span></li>
+          <li><span data-icon="check"></span><span>Bill Up to $140 Per Patient Per Month with RPM Alone</span></li>
+          <li><span data-icon="check"></span><span>AI Scriber Auto-Generates Visit Notes and CPT Codes</span></li>
+          <li><span data-icon="check"></span><span>Built-In Calling &amp; Texting Shows Your Real Practice Number</span></li>
+        </ul>
+        <div class="cta-row">
+          <button class="btn btn--primary" data-open="trial">Start Your 30-Day Free Trial</button>
+          <button class="btn btn--ghost" data-open="demo">Book Free Demo</button>
+        </div>
+        <div class="proof">
+          <span class="faces" aria-hidden="true"><img src="assets/opt/images/testimonial-image1.webp" alt="" width="40" height="40"><img src="assets/opt/images/testimonial-image3.webp" alt="" width="40" height="40"><img src="assets/opt/images/shay-avatar.webp" alt="" width="40" height="40"></span>
+          <span>250+ clinics on one platform</span>
+          <a class="arrow-link" href="#testimonials">View Testimonials <span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-cap"><b>Your RPM + CCM Platform</b><span>Better connected. Healthier lives.</span></div>
+      <div class="stage-body">
+        <div class="dm" role="img" aria-label="Medarch dashboard showing patient Cindy Russell with connected devices, an active call and an AI Scriber visit note.">
+          <div class="dm-bar" aria-hidden="true">
+            <img src="assets/images/brand/medarch-logo-green.svg" alt="" width="175" height="40">
+            <span class="prog-seg"><span class="on">RPM</span><span>CCM</span><span>PCM</span></span>
+            <span class="org">PrimeCare Physicians</span>
+            <span class="dm-new">+ New Patient</span>
+          </div>
+          <div class="dm-grid" aria-hidden="true">
+            <div class="dm-side"><span class="on">Dashboard</span><span>Patients</span><span>Billing &amp; Claims</span><span>Call Scheduler</span><span>Alerts</span><span>Communications</span><span>Devices</span><span>Education</span><span>Settings</span></div>
+            <div class="dm-main">
+              <div class="pt-banner">
+                <span class="av">CR</span>
+                <div><h3>Cindy Russell</h3><div class="meta">#39501 · F · 09-30-1946</div></div>
+                <div class="tags"><span class="chip">RPM</span><span class="chip">CCM</span><span class="chip chip--ok">CCM 99490 · +$68</span><span class="hint" style="font-size:.78rem;font-weight:700">Synced with athenahealth</span></div>
+              </div>
+              <div class="dm-cols">
+                <div>
+                  <div class="sheet-h" style="padding:.4rem 0 .5rem;border:0"><h3>Connected Devices</h3><span class="chip chip--plain" style="background:var(--mint)">Cellular</span></div>
+                  <div class="devlist">
+                    <div class="devrow"><img src="assets/opt/lu-images/devices/bp-monitor.webp" alt="" width="44" height="44"><div><b>BP Monitor</b><small>Omron</small></div><div class="val">118/76 <small>mmHg · 2m ago</small></div></div>
+                    <div class="devrow"><img src="assets/opt/lu-images/devices/glucometer.webp" alt="" width="44" height="44"><div><b>Glucometer</b><small>Tenovi</small></div><div class="val">104 <small>mg/dL · 1h ago</small></div></div>
+                    <div class="devrow"><img src="assets/opt/lu-images/devices/weight-scale.webp" alt="" width="44" height="44"><div><b>Weight Scale</b><small>Withings</small></div><div class="val">172 <small>lb · Today</small></div></div>
+                    <div class="devrow"><img src="assets/opt/lu-images/devices/pulse-oximeter.webp" alt="" width="44" height="44"><div><b>Pulse Oximeter</b><small>Smart Meter</small></div><div class="val">98% <small>SpO₂ · Today</small></div></div>
+                  </div>
+                </div>
+                <div style="display:grid;gap:1rem;align-content:start">
+                  <div class="callcard"><div><div class="cc-who">On call · Cindy Russell</div><div class="from">From your practice number (512) 555-0187</div></div><div class="timer">00:04:47</div><div class="callrow"><span class="cbtn">Mute</span><span class="cbtn">SMS</span><span class="cbtn cbtn--end">End</span></div></div>
+                  <div class="scribe"><div class="sheet-h" style="padding:0;border:0"><h3>AI Scriber</h3><span class="chip chip--ok">Visit note ready</span></div><p class="note">BP readings stable on current dose. Reviewed low-sodium diet and medication timing. Patient reports no dizziness. Follow up in 2 weeks.</p><div class="label-s">CPT codes · auto-assigned</div><div class="cpts"><span class="cpt">99457</span><span class="cpt">99458</span><span class="cpt">99490</span></div><span class="btn btn--primary btn--sm">Review &amp; sign</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone" role="img" aria-label="Medarch patient app: Good morning, Cindy. Blood pressure 118/76, glucose 104, SpO₂ 98%. Your readings look great. Keep it up!">
+          <div aria-hidden="true" style="display:grid;gap:.7rem">
+            <div class="top"><img src="assets/images/brand/medarch-logo-green.svg" alt="" width="175" height="40"><span class="av" style="width:28px;height:28px;font-size:.65rem">CR</span></div>
+            <div class="hi">Good morning, Cindy</div>
+            <div class="pr"><div><b>Blood pressure</b><small>Omron · 2m ago</small></div><span class="v">118/76</span></div>
+            <div class="pr"><div><b>Glucose</b><small>Tenovi · 1h ago</small></div><span class="v">104</span></div>
+            <div class="pr"><div><b>SpO₂</b><small>Smart Meter</small></div><span class="v">98%</span></div>
+            <div class="calling"><b>Care team calling</b>PrimeCare Physicians</div>
+            <div class="ok">Your readings look great. Keep it up!</div>
+            <div class="p-foot">24/7 monitoring</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="badges" aria-label="Compliance and ratings">
+      <li><img src="assets/opt/lu-images/hippa-complaince-hero.svg" alt="HIPAA Compliant" width="105" height="32"></li>
+      <li><img src="assets/opt/lu-images/SOC2-complaince-hero.webp" alt="SOC 2 Type II" width="107" height="37"></li>
+      <li><img src="assets/opt/lu-images/iso-9001-27001-hero.svg" alt="ISO 9001 and ISO 27001" width="98" height="30"></li>
+      <li><img src="assets/opt/lu-images/g2-complaince-hero.svg" alt="G2 4.5/5" width="101" height="56"></li>
+      <li><img src="assets/opt/lu-images/capterra-complaince-hero.svg" alt="Capterra 4.5/5" width="140" height="56"></li>
+    </ul>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap"><strong>40+ Native EHR Integrations</strong><p>Most requested: athenahealth &amp; eClinicalWorks</p><a class="see" href="#platform">See Our Remote Patient Monitoring System</a></div></div>
+
+<!-- ================= PLATFORM ================= -->
+<section class="sec" id="platform" aria-labelledby="h-plat"><div class="wrap sec-grid">
+  <div class="rail" aria-hidden="true"><div class="rail-in">Platform</div></div>
+  <div class="ov">
+    <div class="ov-side">
+      <div style="display:grid;gap:1.25rem">
+        <h2 id="h-plat">All-in-One RPM Software Platform, With CCM Built In</h2>
+        <p class="lede">Running RPM and CCM separately costs you double entry and missed billing. Medarch combines both into one record, tracks care time automatically, and sends billing out on its own.</p>
+      </div>
+      <img class="arch" src="assets/rpm-theme-2/images/people/nurse-bp-check.webp" alt="Nurse checking a patient's blood pressure" width="300" height="320" loading="lazy">
+    </div>
+    <div class="ov-stack">
+      <section class="sheet" aria-labelledby="ov1"><div class="sheet-b">
+        <div class="stat-line"><span class="big">40+</span><h3 id="ov1">Native EHR Integrations</h3></div>
+        <p class="hint" style="margin-top:.4rem;font-weight:700">Most requested: athenahealth &amp; eClinicalWorks</p>
+        <ul class="orbit">
+          <li><img src="assets/rpm-theme-2/images/ehr/orbit/athenahealth.svg" alt="athenahealth" loading="lazy"></li>
+          <li><img src="assets/rpm-theme-2/images/ehr/orbit/eclinicalworks.svg" alt="eClinicalWorks" loading="lazy"></li>
+          <li><img src="assets/rpm-theme-2/images/ehr/orbit/epic.svg" alt="Epic" loading="lazy"></li>
+          <li><img src="assets/rpm-theme-2/images/ehr/orbit/cerner.png" alt="Oracle Cerner" width="130" height="32" loading="lazy"></li>
+          <li><img src="assets/rpm-theme-2/images/ehr/orbit/nextgen.svg" alt="NextGen" loading="lazy"></li>
+          <li><img src="assets/rpm-theme-2/images/ehr/orbit/allscripts.svg" alt="Allscripts" loading="lazy"></li>
+        </ul>
+      </div></section>
+      <section class="sheet" aria-labelledby="ov2"><div class="sheet-b">
+        <div class="stat-line"><span class="big">15+</span><h3 id="ov2">RPM Monitoring Devices</h3></div>
+        <p style="margin-top:.4rem;color:var(--ink-2)">Cellular, plug-and-play, no smartphone required.</p>
+      </div></section>
+      <section class="sheet" aria-labelledby="ov3"><div class="sheet-b">
+        <h3 id="ov3" style="font-size:1.5rem">Two-way Calling</h3>
+        <p style="margin-top:.4rem;color:var(--ink-2)">Built-In Calling &amp; Texting Uses Your Real Practice Number</p>
+        <ul class="callogos">
+          <li><img src="assets/rpm-theme-2/images/integrations/twilio.svg" alt="Twilio" width="100" height="30" loading="lazy"></li>
+          <li><img src="assets/rpm-theme-2/images/integrations/ringcentral.svg" alt="RingCentral" width="2753" height="416" loading="lazy"></li>
+          <li><img src="assets/rpm-theme-2/images/integrations/zoom.svg" alt="Zoom" width="1000" height="225" loading="lazy"></li>
+          <li><img src="assets/rpm-theme-2/images/integrations/vonage.svg" alt="Vonage" width="1365" height="300" loading="lazy"></li>
+          <li><img src="assets/rpm-theme-2/images/integrations/webex.svg" alt="Webex by Cisco" width="242" height="92" loading="lazy"></li>
+          <li><img src="assets/rpm-theme-2/images/integrations/8x8.svg" alt="8x8" width="98" height="45" loading="lazy"></li>
+        </ul>
+      </div></section>
+      <section class="sheet" aria-labelledby="ov4"><div class="sheet-b">
+        <h3 id="ov4" style="font-size:1.5rem">AI Scriber at Your Fingertips</h3>
+        <p style="margin-top:.4rem;color:var(--ink-2)">Auto-generates visit notes · Assigns CPT codes automatically</p>
+        <div class="gen"><span class="label-s">Generated output</span><span class="cpt">Visit notes</span><span class="cpt">CPT 99454</span><span class="cpt">CPT 99457</span><span class="cpt">CPT 99458</span></div>
+      </div></section>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="sec sec--mint" id="testimonials" aria-labelledby="h-test"><div class="wrap sec-grid">
+  <div class="rail" aria-hidden="true"><div class="rail-in">Testimonials</div></div>
+  <div>
+    <div class="sec-head">
+      <p class="kicker">Trusted by 250+ US clinics</p>
+      <h2 id="h-test">Comparing Top Remote Patient Monitoring Solutions? Hear From 250+ Clinics That Switched.</h2>
+      <p>See why practices call Medarch the best RPM software for clinics, with the revenue, time savings and patient numbers they reported after moving over.</p>
+    </div>
+    <div class="tgrid">
+      <article class="tcard">
+        <span class="chip tag">Cardiology</span>
+        <blockquote>Managing our RPM program became much easier after switching to Medarch. Patient enrollment, device monitoring, and documentation are all handled from one system, which has <mark>significantly reduced our team’s workload</mark>. We can now monitor more patients without adding administrative overhead, and the platform has made scaling our RPM services much more manageable.”</blockquote>
+        <div class="who"><img src="assets/opt/images/testimonial-image1.webp" alt="" width="52" height="52" loading="lazy"><div><b>Dr. Lisa Blakeley</b><span>Medical Director · Cardiology</span></div></div>
+        <dl class="nums" style="margin:0"><div><b>$61,250</b><span>Monthly Revenue Generated</span></div><div><b>96 Hrs</b><span>Hours Saved / Month</span></div><div><b>1245</b><span>Connected Patients</span></div><div><b>31,800+</b><span>Monthly Patient Readings</span></div></dl>
+      </article>
+
+      <article class="tcard t-video">
+        <span class="chip tag">Primary Care</span>
+        <div class="vid" id="vid">
+          <img class="poster" src="assets/opt/images/shay-video-poster.webp" alt="" width="1280" height="720" loading="lazy">
+          <video id="shay" preload="none" playsinline poster="assets/opt/images/shay-video-poster.webp" aria-label="Video testimonial from Shay, Medical Director, Primary Care" hidden><source src="assets/opt/video/shay-testimonial.mp4" type="video/mp4"></video>
+          <button class="play" id="play" type="button" aria-label="Play video testimonial, 0:50, tap for sound"><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span>0:50 · Tap for sound</span></button>
+        </div>
+        <blockquote>We tried different vendors and different softwares in the past, and we were able to find your software that was able to bring <mark>both programs together</mark> in a <mark>clean, easy-to-use workflow</mark>.”</blockquote>
+        <div class="who"><img src="assets/opt/images/shay-avatar.webp" alt="" width="52" height="52" loading="lazy"><div><b>Shay</b><span>Medical Director · Primary Care</span></div></div>
+      </article>
+
+      <article class="tcard">
+        <span class="chip tag">Primary Care</span>
+        <blockquote>Our biggest challenge was keeping up with patient readings while managing a busy practice. Medarch brought everything together into one system, making it much easier to track patient data, stay on top of follow-ups, and document interactions without adding extra work. It’s helped us grow our RPM program while <mark>keeping our team focused on patient care</mark>.”</blockquote>
+        <div class="who"><img src="assets/opt/images/testimonial-image3.webp" alt="" width="52" height="52" loading="lazy"><div><b>Dr. Roger Kaplitt</b><span>PCP · Primary Care</span></div></div>
+        <dl class="nums" style="margin:0"><div><b>$52,900</b><span>Monthly Revenue Generated</span></div><div><b>84 Hrs</b><span>Hours Saved / Month</span></div><div><b>980</b><span>Connected Patients</span></div><div><b>24,600+</b><span>Monthly Patient Reading</span></div></dl>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= FEATURES ================= -->
+<section class="sec" id="features" aria-labelledby="h-feat"><div class="wrap sec-grid">
+  <div class="rail" aria-hidden="true"><div class="rail-in">Features</div></div>
+  <div>
+    <div class="sec-head">
+      <p class="kicker">Explore complete RPM monitoring system features</p>
+      <h2 id="h-feat">Automated Remote Patient Monitoring Platform, From Enrollment to Billing</h2>
+      <p>Manage your entire RPM program in one platform, from patient enrollment and cellular devices to real-time vitals, AI alerts, documentation, billing, and reporting. Everything your care team needs to monitor patients and manage daily workflows, all in one place.</p>
+    </div>
+
+    <div class="journey" role="tablist" aria-label="Platform steps, from enrollment to billing">
+      <button class="jt" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true"><span class="ic"><img src="assets/opt/lu-images/Patient_Registration_logo.svg" alt="" width="57" height="57"></span><span><small>Step 1</small>Patient Registration</span></button>
+      <button class="jt" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1"><span class="ic"><img src="assets/opt/lu-images/Devices_setup_log.webp" alt="" width="60" height="60"></span><span><small>Step 2</small>Device Setup</span></button>
+      <button class="jt" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="ic"><img src="assets/opt/lu-images/Vitals_analysis_logo.webp" alt="" width="61" height="60"></span><span><small>Step 3</small>Vital Analysis</span></button>
+      <button class="jt" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="ic"><img src="assets/opt/lu-images/Remote_Monitoring_logo.svg" alt="" width="60" height="60"></span><span><small>Step 4</small>Care Coordination</span></button>
+      <button class="jt" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1"><span class="ic"><img src="assets/opt/lu-images/Patient_engagement_logo.webp" alt="" width="61" height="60"></span><span><small>Step 5</small>Patient Engagement</span></button>
+      <button class="jt" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1"><span class="ic"><img src="assets/opt/lu-images/Reports_Billing_logo.webp" alt="" width="60" height="60"></span><span><small>Step 6</small>Reports &amp; Billing</span></button>
+    </div>
+
+    <!-- 01 -->
+    <div class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0">
+      <div class="panel-top">
+        <div>
+          <h3 class="title">01 · Patient Registration</h3>
+          <p class="tag-line">Enroll patients into your RPM program right from the platform.</p>
+          <ul class="ticks">
+            <li><span data-icon="check"></span><span>Quick &amp; Automated Enrollment</span></li>
+            <li><span data-icon="check"></span><span>Seamless Patient Import from EHR &amp; CSV Upload</span></li>
+            <li><span data-icon="check"></span><span>Auto-qualify Eligible Patients for RPM Programs</span></li>
+            <li><span data-icon="check"></span><span>Secure Digital Consent via Email &amp; Text</span></li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="mock-h">Patient Upload</div>
+          <div class="mtabs" aria-hidden="true"><span class="on">Upload File</span><span>EHR Import</span><span>Manual Entry</span></div>
+          <div class="drop"><span data-icon="upload"></span><b>Drag &amp; drop your CSV file here</b><small>or click to browse</small><small>Supported formats: CSV, XLSX | Max file size: 10 MB</small></div>
+          <div><div class="prog-l"><span>Uploading Patients...</span><span class="data">728 / 1,000 · 73%</span></div><div class="prog" role="progressbar" aria-valuenow="73" aria-valuemin="0" aria-valuemax="100" aria-label="Uploading patients"><i style="width:73%"></i></div></div>
+        </div>
+      </div>
+      <div class="detail">
+        <h4>Quick &amp; Automated Enrollment</h4>
+        <p>Enhance patient registration for your remote patient monitoring program directly from the remote patient monitoring software.</p>
+        <div class="chips"><span class="chip">Bulk Patient Upload</span><span class="chip">Auto Patient Qualification</span><span class="chip">Digital Signature</span></div>
+      </div>
+      <div class="trio">
+        <article><h4>Seamless Patient Import from EHR &amp; CSV Upload</h4><p>Directly enroll bulk patient data with easy and seamless data transmission from EHRs or CSV file upload.</p></article>
+        <article><h4>Auto-qualify Eligible Patients for RPM Programs</h4><p>Identify and qualify eligible patients automatically from the RPM platform.</p></article>
+        <article><h4>Secure Digital Consent via Email &amp; Text</h4><p>Send RPM consent forms to patients directly via email and text to secure their permission for enrollment.</p></article>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden>
+      <div class="panel-top">
+        <div>
+          <h3 class="title">02 · Device Setup</h3>
+          <p class="tag-line">Assign RPM devices right after enrollment and start tracking vitals.</p>
+          <ul class="ticks">
+            <li><span data-icon="check"></span><span>Secure Device Connectivity &amp; Data Transmission</span></li>
+            <li><span data-icon="check"></span><span>Supports 15+ Cellular &amp; Bluetooth Devices</span></li>
+            <li><span data-icon="check"></span><span>Customize Alerts for Caregivers through Texts</span></li>
+            <li><span data-icon="check"></span><span>Secure &amp; Encrypted Transmission of Vital Readings</span></li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="mock-h">Device Library <span class="chip" style="margin-left:.4rem">MEDARCH</span></div>
+          <label class="libsearch"><span data-icon="search"></span><span class="vh">Search devices</span><input type="search" placeholder="Search devices, brands or categories..."></label>
+          <div class="seg" aria-hidden="true"><span class="on">All Devices</span></div>
+          <ul class="libgrid">
+            <li class="libitem"><img src="assets/opt/lu-images/devices/bp-monitor.webp" alt="" width="52" height="52" loading="lazy">Blood Pressure Monitor</li>
+            <li class="libitem"><img src="assets/opt/lu-images/devices/glucometer.webp" alt="" width="52" height="52" loading="lazy">Blood Glucose Monitor</li>
+            <li class="libitem"><img src="assets/opt/lu-images/devices/weight-scale.webp" alt="" width="52" height="52" loading="lazy">Weight Scale</li>
+            <li class="libitem"><img src="assets/opt/lu-images/devices/pulse-oximeter.webp" alt="" width="52" height="52" loading="lazy">Pulse Oximeter</li>
+            <li class="libitem"><img src="assets/opt/lu-images/devices/thermometer.webp" alt="" width="52" height="52" loading="lazy">Thermometer</li>
+            <li class="libitem"><span class="ph" data-icon="devices"></span>Activity Tracker</li>
+            <li class="libitem"><span class="ph" data-icon="devices"></span>ECG Monitor</li>
+            <li class="libitem"><span class="ph" data-icon="devices"></span>RPM Hub</li>
+          </ul>
+        </div>
+      </div>
+      <div class="detail">
+        <h4>Secure Device Data in One Remote Health Monitoring System</h4>
+        <p>Assign multiple devices with ease right away after patient enrollment and start vital tracking.</p>
+        <div class="chips"><span class="chip">100+ Device Support</span><span class="chip">Custom Alerts</span><span class="chip">Secure Data Transmission</span></div>
+        <p class="hint" style="font-weight:700">Device Setup And Education</p>
+      </div>
+      <div class="trio">
+        <article><h4>Supports 100+ Cellular &amp; Bluetooth Devices</h4><p>Connect 100+ RPM devices from 15+ certified RPM device vendors with Cellular or Bluetooth connectivity for seamless data transmission.</p></article>
+        <article><h4>Customize Alerts for Caregivers through Texts</h4><p>Set and send customized alerts to patients through a direct, in-built, real-time text messaging feature.</p></article>
+        <article><h4>Secure &amp; Encrypted Transmission of Vital Readings</h4><p>Securely transmit patient vitals readings from the device to the provider’s system from an encrypted connection.</p></article>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+      <div class="panel-top">
+        <div>
+          <h3 class="title">03 · Vital Analysis</h3>
+          <p class="tag-line">Track patient conditions on clear, interactive RPM dashboards.</p>
+          <ul class="ticks">
+            <li><span data-icon="check"></span><span>Insightful Comprehensive Dashboards</span></li>
+            <li><span data-icon="check"></span><span>Intuitive Design for Easy Data Interpretation</span></li>
+            <li><span data-icon="check"></span><span>Easily Identify Patient Health Trends, Patterns, &amp; Changes</span></li>
+            <li><span data-icon="check"></span><span>Share Critical Insights with a Few Clicks</span></li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="mock-h">Vital Overview</div>
+          <div class="vtiles">
+            <div class="vtile"><small>Blood Pressure</small><b>120/80</b><span class="d">5%</span></div>
+            <div class="vtile"><small>Blood Glucose</small><b>97.22</b><span class="d">12%</span></div>
+            <div class="vtile"><small>Body Temperature</small><b>99.4</b><span class="d">0%</span></div>
+            <div class="vtile"><small>Heart Rate</small><b>72</b><span class="d">3%</span></div>
+          </div>
+          <div class="mock-h" style="margin-top:.25rem">Today's Readings</div>
+          <div class="seg" aria-hidden="true"><span class="on">Last 7 Days</span><span>Last 30 Days</span><span>Last 3 Months</span></div>
+          <svg viewBox="0 0 520 120" role="img" aria-label="Illustration of a readings trend chart" style="width:100%"><g stroke="#E7EFEC"><path d="M0 20h520M0 60h520M0 100h520"/></g><path d="M0 80C60 60 90 90 150 70S250 30 310 55 420 85 520 40" fill="none" stroke="#1E7668" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="detail">
+        <h4>AI-Driven Patient Insights Built for Modern Patient Monitoring Systems</h4>
+        <p>Use interactive and insightful dashboards with comprehensive data pointers to track patient conditions.</p>
+        <div class="chips"><span class="chip">Interactive Design</span><span class="chip">Insightful Dashboard</span><span class="chip">Easy &amp; Quick Sharing</span></div>
+      </div>
+      <div class="trio">
+        <article><h4>Intuitive Design for Easy Data Interpretation</h4><p>Comprehensive and easy-to-understand designs to easily monitor patients’ health vitals.</p></article>
+        <article><h4>Easily Identify Patient Health Trends, Patterns, &amp; Changes</h4><p>Use the insightful dashboard to easily identify health trends, patterns, and changes for proactive care.</p></article>
+        <article><h4>Share Critical Insights with a Few Clicks</h4><p>Instantly share critical patient insights with the care team members and patients in real time from the software.</p></article>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+      <div class="panel-top">
+        <div>
+          <h3 class="title">04 · Care Coordination</h3>
+          <p class="tag-line">Coordinate care with two-way messaging and AI-powered alerts.</p>
+          <ul class="ticks">
+            <li><span data-icon="check"></span><span>Seamless Communication for Real-Time Proactive Care</span></li>
+            <li><span data-icon="check"></span><span>Prioritize New Vital Signs for Faster Insights</span></li>
+            <li><span data-icon="check"></span><span>Pay Attention to At-Risk and Critical Vital Signs</span></li>
+            <li><span data-icon="check"></span><span>Review Vitals and Notify Patients Proactively</span></li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="mock-h">New Vital Signs</div>
+          <div class="seg" aria-hidden="true"><span class="on">All Readings <i class="n">12</i></span><span>New <i class="n">5</i></span><span>Pending Review <i class="n">4</i></span><span>Reviewed <i class="n">3</i></span></div>
+          <div class="tscroll" tabindex="0" role="region" aria-label="New vital signs table">
+            <table><thead><tr><th>Patient Name</th><th>Vital Sign</th><th>Value</th><th>Recorded At</th><th>Status</th></tr></thead><tbody>
+              <tr><td><div class="pt-cell"><span class="av">AS</span><div><b>Alex Smith</b><small>#P1234</small></div></div></td><td class="nw">Blood Pressure</td><td class="nw"><b>162/96</b></td><td class="nw">Today, 10:24 AM</td><td><span class="chip chip--amber">New</span></td></tr>
+              <tr><td><div class="pt-cell"><span class="av">DM</span><div><b>Diana Miller</b><small>#P1458</small></div></div></td><td class="nw">Blood Glucose</td><td class="nw"><b>142</b></td><td class="nw">Today, 09:15 AM</td><td><span class="chip chip--amber">New</span></td></tr>
+              <tr><td><div class="pt-cell"><span class="av">RL</span><div><b>Robert Lee</b><small>#P1678</small></div></div></td><td class="nw">Heart Rate</td><td class="nw"><b>58</b></td><td class="nw">Today, 08:50 AM</td><td><span class="chip">Pending</span></td></tr>
+              <tr><td><div class="pt-cell"><span class="av">MT</span><div><b>Mary Thomas</b><small>#P1890</small></div></div></td><td class="nw">Oxygen Saturation</td><td class="nw"><b>88</b></td><td class="nw">Today, 08:12 AM</td><td><span class="chip chip--amber">New</span></td></tr>
+            </tbody></table>
+          </div>
+          <div class="cta-row" style="justify-content:space-between"><span class="label-s">1 Selected</span><span class="cta-row"><span class="btn btn--primary btn--sm">Mark as Reviewed</span><span class="btn btn--ghost btn--sm">View Details</span></span></div>
+        </div>
+      </div>
+      <div class="detail">
+        <h4>Real-Time, Proactive Care From Your RPM Monitoring System</h4>
+        <p>Leverage two-way communication features with AI-powered notification for effective care coordination.</p>
+        <div class="chips"><span class="chip">Latest Health Insights</span><span class="chip">Custom Alert System</span><span class="chip">Proactive Care</span></div>
+        <p class="hint" style="font-weight:700">Seamless Care Coordination</p>
+      </div>
+      <div class="trio">
+        <article><h4>Prioritize New Vital Signs for Faster Insights</h4><p>View newly added vitals of patients into a live feed for review.</p></article>
+        <article><h4>Pay Attention to At-Risk and Critical Vital Signs</h4><p>The built-in alert configuration highlights vitals that require immediate attention due to high or critical risk levels.</p></article>
+        <article><h4>Review Vitals and Notify Patients Proactively</h4><p>Review each vital and notify patients or providers in any complex situation.</p></article>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden>
+      <div class="panel-top">
+        <div>
+          <h3 class="title">05 · Patient Engagement</h3>
+          <p class="tag-line">Keep patients engaged in their care with real-time, two-way chat.</p>
+          <ul class="ticks">
+            <li><span data-icon="check"></span><span>Seamless Communication for Proactive Patient Participation</span></li>
+            <li><span data-icon="check"></span><span>Custom Vital Check-in Reminders via Email, Text, or Push Notification</span></li>
+            <li><span data-icon="check"></span><span>Effortless non-face-to-face Care via Text, Email &amp; Video/Audio Calls</span></li>
+            <li><span data-icon="check"></span><span>Personalized Educational Materials On-the-Go</span></li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="mock-h">Check-In Reminder</div>
+          <div class="rem">
+            <div>
+              <div class="field"><span class="lab">Reminder Type</span><select aria-label="Reminder Type"><option>Blood Pressure</option></select></div>
+              <div class="field"><span class="lab">Send Via</span><div class="seg"><span class="on">Email</span><span>Text Message</span><span>Push Notification</span></div></div>
+              <div class="field"><span class="lab">Reminder Frequency</span><select aria-label="Reminder Frequency"><option>Daily</option></select></div>
+              <div class="field"><span class="lab">Reminder Time</span><input type="text" value="09:00 AM" aria-label="Reminder Time" readonly></div>
+            </div>
+            <div>
+              <div class="label-s" style="margin-bottom:.4rem">Message Preview</div>
+              <div class="preview"><div class="tabs"><span class="on">Email</span><span>Text</span><span>Push</span></div>
+                <div class="body"><img class="brand" src="assets/images/brand/medarch-logo-green.svg" alt="Medarch" width="175" height="40"><b>Hi Alex,</b><span>It's time to check your blood pressure today. Regular monitoring helps you stay on track with your health goals.</span><span class="btn btn--primary btn--sm cta">Log Your Reading</span><span>Stay healthy,<br>The eCare MD Team</span></div></div>
+            </div>
+          </div>
+          <span class="btn btn--primary" style="justify-self:start">Save Reminder</span>
+        </div>
+      </div>
+      <div class="detail">
+        <h4>Engage Patients Through One Remote Patient Health Monitoring Platform</h4>
+        <p>Two-way communication features for effective real-time communication to actively encourage patient in their care journey.</p>
+        <div class="chips"><span class="chip">Custom Reminders</span><span class="chip">Telehealth Integration</span><span class="chip">Education Material</span></div>
+      </div>
+      <div class="trio">
+        <article><h4>Custom Vital Check-in Reminders via Email, Text, or Push Notification</h4><p>Send custom reminders to patients via emails, texts, and push notifications to increase patient engagement.</p></article>
+        <article><h4>Effortless non-face-to-face Care via Text, Email &amp; Video/Audio Calls</h4><p>Provide virtual consultation in real-time via multiple communication channels like text, emails, or calls.</p></article>
+        <article><h4>Personalized Educational Materials On-the-Go</h4><p>Curate condition-specific education materials for patients to create awareness about their condition to increase patient engagement.</p></article>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0" hidden>
+      <div class="panel-top">
+        <div>
+          <h3 class="title">06 · Reports &amp; Billing</h3>
+          <p class="tag-line">Automate RPM billing and claims for better revenue management.</p>
+          <ul class="ticks">
+            <li><span data-icon="check"></span><span>Automated Billing and Claims</span></li>
+            <li><span data-icon="check"></span><span>Auto Assign CPT Codes</span></li>
+            <li><span data-icon="check"></span><span>Auto-time Logs for Incoming Calls &amp; External Activities</span></li>
+            <li><span data-icon="check"></span><span>Comprehensive, Versatile &amp; Exportable Billing Report</span></li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="mock-h">&lt;/&gt; Auto Assign CPT Codes</div>
+          <div class="tscroll" tabindex="0" role="region" aria-label="Auto assigned CPT codes table">
+            <table><thead><tr><th>Patient Name</th><th>Service Provided</th><th>Auto Assigned CPT</th><th>Status</th></tr></thead><tbody>
+              <tr><td><div class="pt-cell"><img src="assets/opt/lu-images/avatars/alex.webp" alt="" width="34" height="34" loading="lazy"><div><b>Alex Smith</b><small>#P1234</small></div></div></td><td class="nw">RPM Initial Setup</td><td class="nw"><span class="cpt">99453</span></td><td><span class="chip chip--ok">Assigned</span></td></tr>
+              <tr><td><div class="pt-cell"><img src="assets/opt/lu-images/avatars/maria.webp" alt="" width="34" height="34" loading="lazy"><div><b>Maria Lopez</b><small>#P1458</small></div></div></td><td class="nw">16 Days Check-In</td><td class="nw"><span class="cpt">99454</span></td><td><span class="chip chip--ok">Assigned</span></td></tr>
+              <tr><td><div class="pt-cell"><img src="assets/opt/lu-images/avatars/james.webp" alt="" width="34" height="34" loading="lazy"><div><b>James Carter</b><small>#P1765</small></div></div></td><td class="nw">20 Min Monitoring</td><td class="nw"><span class="cpt">99457</span></td><td><span class="chip chip--ok">Assigned</span></td></tr>
+              <tr><td><div class="pt-cell"><img src="assets/opt/lu-images/avatars/sarah.webp" alt="" width="34" height="34" loading="lazy"><div><b>Sarah Wilson</b><small>#P1890</small></div></div></td><td class="nw">Additional Device</td><td class="nw"><span class="cpt">99458</span></td><td><span class="chip chip--ok">Assigned</span></td></tr>
+            </tbody></table>
+          </div>
+          <div class="cta-row" style="justify-content:space-between"><span class="hint" style="font-weight:700">CPT codes assigned automatically based on services provided.</span><span class="btn btn--primary btn--sm">Save Changes</span></div>
+        </div>
+      </div>
+      <div class="detail">
+        <h4>Automated Billing and Claims</h4>
+        <p>Streamline your billing process with an automated process for better revenue management from Medarch’s RPM - the complete remote patient monitoring platform.</p>
+        <div class="chips"><span class="chip">Automated Coding</span><span class="chip">Automatic Time Logging</span><span class="chip">Generate Billing Reports</span></div>
+        <h4>Automated Medicare-Compliant RPM Billing &amp; Claims</h4>
+      </div>
+      <div class="trio">
+        <article><h4>Auto Assign CPT Codes</h4><p>Accurately assign CPT Codes against the care service provided for seamless billing and clearing house processes automatically.</p></article>
+        <article><h4>Auto-time Logs for Incoming Calls &amp; External Activities</h4><p>Automatically log time spent on providing care activities, including patient calls and other external activities.</p></article>
+        <article><h4>Comprehensive, Versatile &amp; Exportable Billing Report</h4><p>Easily export billing reports into different files in a comprehensive presentable way for easy understanding.</p></article>
+      </div>
+    </div>
+
+    <div class="also" aria-label="More from the platform">
+      <article><h4>Scheduling</h4><p>Let your patients take charge of their health with effortless appointment scheduling.</p></article>
+      <article><h4>Charting</h4><p>Eliminate the burden of manual charting and streamline your workflow with powerful, customizable templates.</p></article>
+      <article><h4>Remote Monitoring</h4><p>Healthcare beyond visits: Let patients take control of their health.</p></article>
+      <article><h4>Lab &amp; Imaging Order</h4><p>Increase operational efficiency by integrating lab and imaging system integration.</p></article>
+      <article><h4>E-Prescription</h4><p>Simplify and secure patient medication management with E-prescriptions</p></article>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= LIVE DASHBOARD (same page, same URL) ================= -->
+<section class="sec" id="dashboard" aria-labelledby="h-dash"><div class="wrap sec-grid">
+  <div class="rail" aria-hidden="true"><div class="rail-in">Dashboard</div></div>
+  <div class="sec-head dash-intro">
+    <h2 id="h-dash">medarch Dashboard</h2>
+    <p class="lede">Your RPM + CCM Platform. Better connected. Healthier lives.</p>
+  </div>
+  <div class="dash-wrap">
+<div class="appf" id="appf" role="region" aria-label="medarch Dashboard">
+<div class="app">
+  <aside class="side" id="side" aria-label="Dashboard menu">
+    <div class="side-top">
+      <a href="#" data-go="dashboard" aria-label="Medarch dashboard"><img src="assets/images/brand/medarch-logo-white.svg" alt="Medarch" width="175" height="40"></a>
+      <button class="side-close" id="side-close" aria-label="Close menu"><span data-icon="x"></span></button>
+    </div>
+    <nav aria-label="Dashboard" id="nav"></nav>
+    <div class="side-foot"><b>PrimeCare Physicians</b><span>Synced with athenahealth</span></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="app-menu-btn" id="side-open" aria-expanded="false" aria-controls="side"><span data-icon="menu"></span><span class="menu-lbl">Menu</span></button>
+      <div class="top-title"><b>medarch Dashboard</b><small>PrimeCare Physicians</small></div>
+      <div class="progseg" role="group" aria-label="Program">
+        <button aria-pressed="true" data-prog="RPM">RPM</button><button aria-pressed="false" data-prog="CCM">CCM</button><button aria-pressed="false" data-prog="PCM">PCM</button>
+      </div>
+      <button class="btn btn--primary btn--sm top-new" data-open="newpatient">+ New Patient</button>
+    </header>
+    <div class="view" id="view" aria-live="off"></div>
+  </div>
+</div>
+</div>
+  </div>
+</div></section>
+
+<!-- ================= REVENUE ================= -->
+<section class="sec sec--mint" id="revenue" aria-labelledby="h-rev"><div class="wrap sec-grid">
+  <div class="rail" aria-hidden="true"><div class="rail-in">Revenue</div></div>
+  <div>
+    <div class="sec-head">
+      <p class="kicker">RPM + CCM Revenue Calculator</p>
+      <h2 id="h-rev">RPM + CCM Can Add $167-$208 Per Patient in 2026 Medicare Billing</h2>
+      <p>Estimate your practice’s potential monthly reimbursement by patient volume, enrollment rate, and eligible services using our interactive calculator.</p>
+    </div>
+    <div class="calc">
+      <div>
+        <div class="rng"><div class="rng-h"><label for="elig">Eligible Medicare patients</label><output id="elig-o" for="elig">500</output></div><small>Patients with 2+ chronic conditions</small><input id="elig" type="range" min="50" max="10000" step="50" value="500"><div class="rng-minmax" aria-hidden="true"><span>50</span><span>10,000</span></div></div>
+        <div class="rng"><div class="rng-h"><label for="rate">Expected enrollment rate</label><output id="rate-o" for="rate">45%</output></div><small>Share who consent &amp; enroll</small><input id="rate" type="range" min="5" max="90" step="1" value="45"><div class="rng-minmax" aria-hidden="true"><span>5%</span><span>90%</span></div></div>
+        <div class="lab" style="font-weight:800;margin-bottom:.6rem">Care plan type <span class="hint" style="font-weight:600">CMS 2026 national average / patient / month</span></div>
+        <div class="tiers">
+          <div class="tier"><div><b>RPM Standard</b><small>99454 + 99457</small></div><span class="price">$99</span></div>
+          <div class="tier"><div><b>RPM Extended</b><small>99454 + 99457 + 99458</small></div><span class="price">$140</span></div>
+          <div class="tier tier--top"><div><b>RPM + CCM</b><small>RPM + 99490</small></div><span class="price">$208</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:1.3rem">Your personalized estimate</h3>
+        <div class="est" aria-live="polite">
+          <div><div class="n" id="enr">225</div><span class="hint" style="font-weight:700">patients you could enroll in RPM + CCM</span></div>
+          <div><span class="hint" style="font-weight:700;display:block;margin-bottom:.35rem">Your estimated annual RPM + CCM revenue</span><span class="rev locked" id="ann" aria-hidden="true">$561,600</span><span class="vh" id="ann-sr">Hidden until you enter your details.</span></div>
+          <p class="hint" id="ann-hint" style="font-weight:700">Enter your details below to reveal it + get custom pricing</p>
+        </div>
+        <div class="cta-row" style="margin-top:1.25rem"><button class="btn btn--primary" data-open="report">Get my free revenue report</button><span class="hint" style="font-weight:700">Or</span><button class="btn btn--ghost" data-open="demo">book a live demo</button></div>
+        <ul class="assure"><li><span data-icon="check"></span>HIPAA compliant</li><li><span data-icon="check"></span>SOC 2 &amp; ISO 27001</li><li><span data-icon="check"></span>Maximized reimbursement</li></ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= DEVICES ================= -->
+<section class="sec" id="devices" aria-labelledby="h-dev"><div class="wrap sec-grid">
+  <div class="rail" aria-hidden="true"><div class="rail-in">Devices</div></div>
+  <div>
+    <div class="sec-head"><p class="kicker">Connected RPM Devices</p><h2 id="h-dev">Track Vitals With 15+ FDA-Cleared RPM Devices</h2><p>Medarch’s remote health monitoring system supports cellular and Bluetooth devices, so each patient gets the right one.</p></div>
+    <div class="devs">
+      <figure><img src="assets/rpm-theme-2/images/devices/rpm-devices.webp" alt="Supported RPM devices: blood pressure monitor, cellular hub, glucometer, patient app, thermometer, weight scale, pulse oximeter, sensors and gateway" width="1376" height="768" loading="lazy"></figure>
+      <div>
+        <ul class="ticks" style="gap:1.1rem">
+          <li><span data-icon="check"></span><span>FDA-cleared 15+ Modern RPM devices you can trust</span></li>
+          <li><span data-icon="check"></span><span>Real-time monitoring &amp; alerts, with readings straight to your dashboard</span></li>
+          <li><span data-icon="check"></span><span>Easy setup and patient-friendly, no Wi-Fi or pairing</span></li>
+          <li><span data-icon="check"></span><span>Tracked 24/7, with readings flowing in automatically around the clock</span></li>
+        </ul>
+        <div class="feed"><span class="chip">Cellular · no pairing</span><span class="chip">Bluetooth via app</span><span class="chip chip--ok">Live sync · BP 118/76</span></div>
+      </div>
+    </div>
+    <ul class="brands" aria-label="Device brands">
+      <li><img src="assets/rpm-theme-2/images/devices/logos/omron.png" alt="Omron" width="152" height="37" loading="lazy"></li>
+      <li><img src="assets/rpm-theme-2/images/devices/logos/withings.png" alt="Withings" width="158" height="44" loading="lazy"></li>
+      <li><img src="assets/rpm-theme-2/images/devices/logos/dexcom.png" alt="Dexcom" width="156" height="42" loading="lazy"></li>
+      <li><img src="assets/rpm-theme-2/images/devices/logos/tenovi.png" alt="Tenovi" width="784" height="218" loading="lazy"></li>
+      <li><img src="assets/rpm-theme-2/images/devices/logos/smart-meter.png" alt="Smart Meter" width="678" height="120" loading="lazy"></li>
+      <li><img src="assets/rpm-theme-2/images/devices/logos/transtek.png" alt="Transtek" width="249" height="36" loading="lazy"></li>
+      <li><img src="assets/rpm-theme-2/images/devices/logos/ad.png" alt="A&amp;D" width="738" height="402" loading="lazy"></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- ================= EHR ================= -->
+<section class="sec sec--deep" id="ehr" aria-labelledby="h-ehr"><div class="wrap sec-grid">
+  <div class="rail" aria-hidden="true"><div class="rail-in">EHR Integrations</div></div>
+  <div>
+    <div class="sec-head"><p class="kicker">EHR &amp; API Integrations</p><h2 id="h-ehr">Connect the Medarch RPM Platform with 40+ EHRs</h2><p>Medarch syncs vitals, notes and billing data with your EHR through HL7, FHIR and API, so your team enters data once.</p></div>
+    <div class="chip-row"><span class="chip">Patient data</span><span class="chip">Care plans</span><span class="chip">Claims</span></div>
+    <h3 style="font-size:1.3rem;margin-bottom:1rem">One sync for every EHR</h3>
+    <ul class="ehr-feature">
+      <li><img src="assets/opt/ehr-integration-logos/athenahealth.svg" alt="Athenahealth" width="136" height="16"></li>
+      <li><img src="assets/opt/ehr-integration-logos/eclinicalworks.webp" alt="eClinicalWorks" width="340" height="39"></li>
+      <li><img src="assets/ehr-integration-logos/epic.svg" alt="Epic" width="62" height="24"></li>
+      <li><img src="assets/opt/ehr-integration-logos/cerner.webp" alt="Cerner" width="130" height="32"></li>
+      <li><img src="assets/opt/ehr-integration-logos/nextgen.svg" alt="NextGen" width="86" height="36"></li>
+      <li><img src="assets/opt/ehr-integration-logos/allscripts.svg" alt="Allscripts" width="128" height="26"></li>
+    </ul>
+    <details class="ehr-more"><summary>+ 30 more EHR integrations <span data-icon="chev"></span></summary>
+      <ul class="ehr-all">
+        <li><img src="assets/opt/ehr-integration-logos/McKesson.svg" alt="McKesson" loading="lazy"></li>
+        <li><img src="assets/ehr-integration-logos/advancedmd.svg" alt="AdvancedMD" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/greenwayhealth.svg" alt="Greenway Health" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Practice-Fusion.svg" alt="Practice Fusion" loading="lazy"></li>
+        <li><img src="assets/ehr-integration-logos/drchrono.webp" alt="Dr.Chrono" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/elationhealth.webp" alt="elationHealth" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Veradigm.svg" alt="Veradigm" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Nextech.svg" alt="Nextech" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Cerbo.svg" alt="Cerbo" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/meditech.svg" alt="Meditech" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Praxis-EHR.svg" alt="Praxis EHR" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/ModMed.webp" alt="ModMed" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/CureMD.webp" alt="CureMD" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Canvas-Medical.webp" alt="Canvas Medical" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Charm-Health.webp" alt="Charm Health" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Criterions.webp" alt="Criterions" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/EyeMD.webp" alt="EyeMD" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/MDLogic.svg" alt="MDLogic" loading="lazy"></li>
+        <li><img src="assets/ehr-integration-logos/Med-Host.webp" alt="MEDHOST" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Medgen-EHR.webp" alt="Medgen EHR" loading="lazy"></li>
+        <li><img src="assets/ehr-integration-logos/ObGyn-Cloud.webp" alt="ObGyn-Cloud" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Office-Practicum.webp" alt="Office Practicum" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/OmniMD-EHR.svg" alt="OmniMD EHR" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Open-Dental.webp" alt="Open Dental" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Open-EMR.svg" alt="OpenEMR" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/Physicians-Computer-Company.webp" alt="Physicians Computer Company" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/PracticeQ.svg" alt="PracticeQ" loading="lazy"></li>
+        <li><img src="assets/opt/ehr-integration-logos/PrognoCIS.webp" alt="PrognoCIS" loading="lazy"></li>
+        <li><img src="assets/ehr-integration-logos/AmazingCharts.webp" alt="Amazing Charts" loading="lazy"></li>
+      </ul>
+    </details>
+
+    <div class="hub" id="hub" role="group" aria-label="How data moves between EHRs, the care platform and clearinghouses">
+      <div class="hub-col"><h3>EHRs</h3><ul class="hub-grid hub-l"><li><img src="assets/opt/ehr-integration-logos/athenahealth.svg" alt="Athenahealth" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/eclinicalworks.webp" alt="eClinicalWorks" loading="lazy"></li><li><img src="assets/ehr-integration-logos/epic.svg" alt="Epic" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/cerner.webp" alt="Cerner" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/nextgen.svg" alt="NextGen" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/allscripts.svg" alt="Allscripts" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/McKesson.svg" alt="McKesson" loading="lazy"></li><li><img src="assets/ehr-integration-logos/advancedmd.svg" alt="AdvancedMD" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/greenwayhealth.svg" alt="Greenway Health" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/Practice-Fusion.svg" alt="Practice Fusion" loading="lazy"></li><li><img src="assets/ehr-integration-logos/drchrono.webp" alt="Dr.Chrono" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/elationhealth.webp" alt="elationHealth" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/Veradigm.svg" alt="Veradigm" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/Nextech.svg" alt="Nextech" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/Cerbo.svg" alt="Cerbo" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/meditech.svg" alt="Meditech" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/Praxis-EHR.svg" alt="Praxis EHR" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/ModMed.webp" alt="ModMed" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/CureMD.webp" alt="CureMD" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/Canvas-Medical.webp" alt="Canvas Medical" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/Charm-Health.webp" alt="Charm Health" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/Criterions.webp" alt="Criterions" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/EyeMD.webp" alt="EyeMD" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/MDLogic.svg" alt="MDLogic" loading="lazy"></li><li><img src="assets/ehr-integration-logos/Med-Host.webp" alt="MEDHOST" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/Medgen-EHR.webp" alt="Medgen EHR" loading="lazy"></li><li><img src="assets/ehr-integration-logos/ObGyn-Cloud.webp" alt="ObGyn-Cloud" loading="lazy"></li><li><img src="assets/opt/ehr-integration-logos/Office-Practicum.webp" alt="Office Practicum" loading="lazy"></li></ul></div>
+      <div class="hub-mid"><div class="hub-core" id="hub-core"><img src="assets/images/brand/medarch-logo-white.svg" alt="Medarch" width="175" height="40"><p>Care platform</p><div class="hub-tags"><span>Two-way sync</span><span>Claims out</span></div></div></div>
+      <div class="hub-col"><h3>Clearinghouses &amp; billing</h3><ul class="hub-grid hub-r"><li><img src="assets/opt/ehr-integration-logos/office-ally.webp" alt="Office Ally" loading="lazy"></li><li class="t">Waystar</li><li><img src="assets/opt/ehr-integration-logos/tebra-kareo.svg" alt="Tebra" loading="lazy"></li><li class="t">Change Healthcare</li><li><img src="assets/opt/ehr-integration-logos/carecloud.svg" alt="CareCloud" loading="lazy"></li><li class="t">TriZetto</li><li class="t">Availity</li><li class="t">Claim.MD</li></ul></div>
+      <svg class="hub-lines" aria-hidden="true" focusable="false"></svg>
+    </div>
+    <p class="xfer"><b>Data transferred:</b> Patient data, care plans, alerts, claims</p>
+    <p class="custom">Don’t see your system? <a href="#" data-open="demo">Our team builds custom integrations <span data-icon="arrow"></span></a></p>
+  </div>
+</div></section>
+
+<!-- ================= SPECIALTIES ================= -->
+<section class="sec" id="specialties" aria-labelledby="h-spec"><div class="wrap sec-grid">
+  <div class="rail" aria-hidden="true"><div class="rail-in">Specialties</div></div>
+  <div class="spec">
+    <div>
+      <p class="kicker" style="margin-bottom:.9rem">RPM for Every Specialty</p>
+      <h2 id="h-spec">A Remote Healthcare Monitoring Platform Built Around Your Specialty</h2>
+      <p class="lede" style="margin-top:1rem">Set care plans, devices and alert ranges for each specialty, while every team works from one platform.</p>
+      <ul class="facts">
+        <li><b><em>13+</em> Specialties Supported</b><span>From cardiology to behavioral health, one platform fits the way you practice.</span></li>
+        <li><b><em>120+</em> Specialty-Specific Care Plans</b><span>Tailor care plans and templates to different clinical needs.</span></li>
+        <li><b><em>$167–$208</em> More Per Patient, Every Month</b><span>Bill RPM and CCM together for every specialty you run.</span></li>
+      </ul>
+    </div>
+    <div>
+      <figure class="shot"><img src="assets/rpm-theme-2/images/features/screens/t2-care-plan-wide.svg" alt="Medarch platform: unified RPM + CCM patient record" width="896" height="560" loading="lazy"></figure>
+      <div class="pillrow"><span>Chronic Care</span><span>Pulmonology</span><span>Pain Management</span><span>Primary Care</span><span>Cardiology</span><span>Behavioral Health</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= GET STARTED ================= -->
+<section class="sec sec--mint" id="get-started" aria-labelledby="h-go"><div class="wrap sec-grid">
+  <div class="rail" aria-hidden="true"><div class="rail-in">Get Started</div></div>
+  <div>
+    <div class="sec-head"><p class="kicker">Here's Exactly How to Get Started</p><h2 id="h-go">Your Remote Patient Monitoring System, Live in 4 Hours, Not Weeks</h2><p>Go live in 4 hours, across every location. Our team sets everything up with you, so there's no long learning curve. AI handles RPM monitoring &amp; billing prep for your current team. Full onboarding included.</p></div>
+    <ol class="go">
+      <li class="gstep"><span class="no" aria-hidden="true">01</span><h3>Book a Demo</h3><p>See RPM + CCM, multi-location reporting and your revenue potential.</p>
+        <form class="gmini" data-lead novalidate aria-label="Book Your Demo"><b>Book Your Demo</b>
+          <div class="field"><label for="g-n">Name</label><input id="g-n" required autocomplete="name"><span class="err" role="alert"></span></div>
+          <div class="field"><label for="g-e">Work email</label><input id="g-e" type="email" required autocomplete="email"><span class="err" role="alert"></span></div>
+          <div class="field"><label for="g-l">Number of locations</label><input id="g-l" type="number" min="1" inputmode="numeric"><span class="err" role="alert"></span></div>
+          <button class="btn btn--primary btn--sm">Book a Demo <span data-icon="arrow"></span></button>
+          <div class="toast" hidden role="status">Prototype: nothing was sent.</div></form></li>
+      <li class="gstep"><span class="no" aria-hidden="true">02</span><h3>Done-With-You Setup</h3><p>We configure every location, care plan, device and workflow with your team.</p>
+        <div class="gmini"><div class="r"><span>Group Setup</span><span class="chip chip--ok">100%</span></div><div class="prog" aria-hidden="true"><i style="width:100%"></i></div><div class="r">Locations &amp; Providers <span data-icon="check" style="color:var(--teal)"></span></div><div class="r">Care Plans <span data-icon="check" style="color:var(--teal)"></span></div><div class="r">Devices <span data-icon="check" style="color:var(--teal)"></span></div></div></li>
+      <li class="gstep"><span class="no" aria-hidden="true">03</span><h3>Integrate &amp; Import</h3><p>We connect your EHR over HL7 &amp; FHIR, import patients in bulk and link devices.</p>
+        <div class="gmini"><div class="r"><span>Two-Way Sync</span><span class="chip chip--ok">Connected</span></div><div class="r data">1,245 patients imported</div></div></li>
+      <li class="gstep"><span class="no" aria-hidden="true">04</span><h3>Live in 4 Hours</h3><p>Role-based training for every site, then ongoing support as you scale.</p>
+        <div class="gmini"><b>Today's Care Queue</b>
+          <div class="r"><span class="pt-cell"><span class="av">ML</span><span><b>Margaret Lee</b><small>RPM · BP review</small></span></span><span class="data">09:00</span></div>
+          <div class="r"><span class="pt-cell"><span class="av">JC</span><span><b>James Carter</b><small>CCM · Monthly call</small></span></span><span class="data">10:30</span></div>
+          <div class="r"><span class="pt-cell"><span class="av">AL</span><span><b>Ana Lopez</b><small>RPM · Glucose alert</small></span></span><span class="data">11:30</span></div></div></li>
+    </ol>
+    <div class="start-row"><button class="btn btn--primary" data-open="demo">Book Free Demo <span data-icon="arrow"></span></button><button class="btn btn--ghost" data-open="trial">Start 30-Day Trial</button>
+      <ul class="assure"><li><span data-icon="check"></span>No credit card required</li><li><span data-icon="check"></span>Live in 4 hours</li><li><span data-icon="check"></span>HIPAA compliant</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq" aria-labelledby="h-faq"><div class="wrap sec-grid">
+  <div class="rail" aria-hidden="true"><div class="rail-in">FAQ</div></div>
+  <div>
+    <div class="faq-intro">
+      <div class="sec-head" style="margin:0"><p class="kicker">RPM Platform FAQs</p><h2 id="h-faq">Frequently Asked Questions</h2><p>Learn how Medarch’s automated remote patient monitoring platform helps practices enroll eligible patients, streamline patient management, and claim every billable minute.</p></div>
+      <div class="demo-card"><h3>Ready to See Medarch in Action?</h3><p>Discover how Medarch helps you launch, manage, and scale your remote patient monitoring program with AI-powered device integration, automated patient engagement, and streamlined RPM billing.</p><button class="btn btn--light" data-open="demo">Book Free Demo</button></div>
+    </div>
+    <div class="faq">
+      <details><summary>What is a remote patient monitoring platform?<span data-icon="chev"></span></summary><p>A remote patient monitoring platform connects patient devices, care teams and billing in one system. Medarch collects vitals from 15+ cellular and Bluetooth devices, alerts your team to out-of-range readings, and logs care time and CPT codes automatically. It works as one remote health monitoring system for your whole care team.</p></details>
+      <details><summary>Can we run RPM and CCM on the same platform?<span data-icon="chev"></span></summary><p>Yes. Medarch runs remote patient monitoring and chronic care management side by side, with one patient record and one care queue. Eligible patients can be billed for both in the same month, which is where the $167–$208 concurrent billing potential per patient comes from.</p></details>
+      <details><summary>Does the platform support multiple locations?<span data-icon="chev"></span></summary><p>Yes. Groups, MSOs and multi-site practices manage every location from one login, with location-level reporting, role-based access and shared care plans.</p></details>
+      <details><summary>Which EHRs do you integrate with?<span data-icon="chev"></span></summary><p>We support 40+ EHRs today, including Epic, Oracle Health, athenahealth, eClinicalWorks and Veradigm, using HL7 and FHIR with two-way sync. Don’t see yours? Our team builds custom integrations.</p></details>
+      <details><summary>How are care minutes logged?<span data-icon="chev"></span></summary><p>Calls, messages and care tasks are timed automatically, so care minutes for 99470, 99457 and 99458 are logged without manual timesheets. That is how teams cut admin load by up to 50%.</p></details>
+      <details><summary>How does the platform help reduce denials?<span data-icon="chev"></span></summary><p>Medarch counts reading days for each patient and picks the right device code: 99445 for 2–15 days, 99454 for 16 or more. Claims go out only when the data supports them, which has helped clinics cut denials by up to 30%.</p></details>
+      <details><summary>How long does it take to go live?<span data-icon="chev"></span></summary><p>Most groups go live in 4 hours. Our done-with-you setup covers EHR integration, patient import, device logistics, care plan configuration and role-based training for every site.</p></details>
+      <details><summary>How much does the platform cost?<span data-icon="chev"></span></summary><p>Medarch starts at $3 per patient per month. Book a demo for pricing based on your patient volume and number of locations.</p></details>
+      <details><summary>Is the platform HIPAA compliant?<span data-icon="chev"></span></summary><p>Yes. Medarch is HIPAA compliant, SOC 2 Type II and ISO 27001 certified, with encrypted data in transit and at rest and full audit logs.</p></details>
+      <div class="gap" aria-hidden="true"></div>
+      <details><summary>What is a remote patient monitoring system?<span data-icon="chev"></span></summary><p>A remote patient monitoring system lets your care team track patient vitals from home. Medarch collects readings from 15+ cellular and Bluetooth devices, alerts your team to out-of-range readings, and logs care time and CPT codes automatically.</p></details>
+      <details><summary>What does remote patient care include?<span data-icon="chev"></span></summary><p>Remote patient care with Medarch covers the full cycle: patient registration, device setup, vital analysis, care coordination, patient engagement, and reports and billing. Most groups go live in 4 hours.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final" aria-labelledby="h-final"><div class="wrap">
+  <h2 id="h-final">Ready to Bill <span>$167-$208 More Per Patient?</span></h2>
+  <p>See how RPM and CCM run on one platform, with billing and documentation handled automatically. Book a free demo.</p>
+  <div class="row">
+    <div class="cta-row"><button class="btn btn--light" data-open="trial">Start 30-Day Trial</button><button class="btn btn--line-light" data-open="demo">Book Free Demo</button></div>
+    <span class="faces" aria-hidden="true">
+      <img src="assets/lu/ccm-demo-ad-assets/assets/images/testimonial-images-voice-1.svg" alt="" width="48" height="48"><img src="assets/lu/ccm-demo-ad-assets/assets/images/testimonial-images-voice-2.svg" alt="" width="48" height="48"><img src="assets/lu/ccm-demo-ad-assets/assets/images/testimonial-images-voice-3.svg" alt="" width="48" height="48"><img src="assets/lu/ccm-demo-ad-assets/assets/images/testimonial-images-voice-4.svg" alt="" width="48" height="48"><img src="assets/lu/ccm-demo-ad-assets/assets/images/testimonial-images-voice-5.svg" alt="" width="48" height="48"><img src="assets/lu/ccm-demo-ad-assets/assets/images/testimonial-images-voice-6.svg" alt="" width="48" height="48">
+    </span>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div><a class="brand" href="#top" aria-label="Medarch home"><img src="assets/images/brand/medarch-logo-white.svg" alt="Medarch" width="175" height="40" loading="lazy"></a><p style="margin-top:1rem;max-width:34ch">Empowering Healthcare Providers with Next-Gen Technology. A complete healthcare IT ecosystem.</p></div>
+    <address><span>8735 Dunwoody Pl, #4178, Atlanta, Georgia 30350</span><a href="tel:+14042340521">+1 (404) 234-0521</a><a href="mailto:sales@medarch.com">sales@medarch.com</a></address>
+    <nav aria-label="Footer"><ul><li><a href="#devices">Devices</a></li><li><a href="#ehr">Integrations</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#revenue">Calculator</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+    <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></nav>
+  </div>
+  <div class="legal">© 2026 Medarch Inc. All Rights Reserved.</div>
+</div></footer>
+
+<div class="toast-fixed" id="toast" role="status" hidden></div>
+
+<!-- ================= DIALOGS ================= -->
+<dialog id="dlg-newpatient" aria-labelledby="np-t"><div class="dlg"><button class="dlg-x" data-close aria-label="Close"><span data-icon="x"></span></button>
+  <h2 id="np-t">Patient Upload</h2>
+  <div class="dtabs" role="tablist" aria-label="Add patients">
+    <button role="tab" id="npt-0" aria-selected="true" aria-controls="npp-0">Upload File</button>
+    <button role="tab" id="npt-1" aria-selected="false" aria-controls="npp-1" tabindex="-1">EHR Import</button>
+    <button role="tab" id="npt-2" aria-selected="false" aria-controls="npp-2" tabindex="-1">Manual Entry</button>
+  </div>
+  <div role="tabpanel" id="npp-0" aria-labelledby="npt-0">
+    <div class="filedrop"><span data-icon="upload"></span><b>Drag &amp; drop your CSV file here</b><small>or click to browse</small><small>Supported formats: CSV, XLSX | Max file size: 10 MB</small>
+      <input type="file" id="np-file" accept=".csv,.xlsx" aria-label="Choose a CSV or XLSX file"></div>
+    <p class="statusline" id="np-file-status" role="status"></p>
+  </div>
+  <div role="tabpanel" id="npp-1" aria-labelledby="npt-1" hidden>
+    <p class="lead" style="margin:0 0 .6rem;font-weight:800">Seamless Patient Import from EHR &amp; CSV Upload</p>
+    <p class="lead">Directly enroll bulk patient data with easy and seamless data transmission from EHRs or CSV file upload.</p>
+    <p class="chip chip--ok">Synced with athenahealth</p>
+  </div>
+  <div role="tabpanel" id="npp-2" aria-labelledby="npt-2" hidden>
+    <form id="np-form" novalidate>
+      <div class="field"><label for="np-name">Patient name</label><input id="np-name" required autocomplete="off"><span class="err" role="alert"></span></div>
+      <div class="field"><label for="np-id">Patient ID</label><input id="np-id" autocomplete="off"><span class="err" role="alert"></span></div>
+      <div class="field"><label for="np-sex">Sex</label><select id="np-sex"><option>F</option><option>M</option></select></div>
+      <div class="field"><label for="np-dob">Date of birth</label><input id="np-dob" type="date"><span class="err" role="alert"></span></div>
+      <button class="btn btn--primary" style="width:100%">Add patient</button>
+    </form>
+  </div>
+</div></dialog>
+
+<dialog id="dlg-schedule" aria-labelledby="sc-t"><div class="dlg"><button class="dlg-x" data-close aria-label="Close"><span data-icon="x"></span></button>
+  <h2 id="sc-t">Schedule a call</h2><p class="lead">Add a visit to today's care queue.</p>
+  <form id="sched-form" novalidate>
+    <div class="field"><label for="sc-p">Patient</label><select id="sc-p"></select></div>
+    <div class="field"><label for="sc-k">Visit type</label><select id="sc-k"><option>RPM · BP review</option><option>CCM · Monthly call</option><option>RPM · Glucose alert</option></select></div>
+    <div class="field"><label for="sc-t2">Time</label><input id="sc-t2" type="time" required><span class="err" role="alert"></span></div>
+    <button class="btn btn--primary" style="width:100%">Add to care queue</button>
+  </form>
+</div></dialog>
+
+<dialog id="dlg-detail" aria-labelledby="dt-t"><div class="dlg"><button class="dlg-x" data-close aria-label="Close"><span data-icon="x"></span></button>
+  <h2 id="dt-t">Reading details</h2><div id="dt-body"></div>
+  <div class="row-actions" style="margin-top:1.25rem"><button class="btn btn--ghost" data-close>Close</button></div>
+</div></dialog>
+
+
+<dialog id="dlg-trial" class="dlg-live" aria-labelledby="dt"><div class="dlg"><button class="dlg-x" data-close aria-label="Close"><span data-icon="x"></span></button>
+  <h2 id="dt">Start your 30-day free trial</h2><p class="lead">No credit card required. HIPAA compliant</p>
+  <div class="loadbox" data-load role="status"><span class="spin" aria-hidden="true"></span><span>Loading form...</span></div>
+  <div data-ready hidden>
+  <form data-lead novalidate>
+    <div class="field"><label for="t-n">Name<span class="req" aria-hidden="true">*</span></label><input id="t-n" required autocomplete="name" placeholder="Enter your Full Name"><span class="err" role="alert"></span></div>
+    <div class="field"><label for="t-e">Email Id<span class="req" aria-hidden="true">*</span></label><input id="t-e" type="email" required autocomplete="email" placeholder="Enter your Mail Id"><span class="err" role="alert"></span></div>
+    <div class="field"><label for="t-m">Mobile number</label><input id="t-m" type="tel" inputmode="tel" autocomplete="tel" placeholder="Enter your Mobile Number"></div>
+    <div class="field"><label for="t-x">Message</label><textarea id="t-x" rows="3" placeholder="Tell us About your Needs..."></textarea></div>
+    <div class="form-cta"><button class="btn btn--primary">Start My Free Trial Now</button></div>
+    <div class="toast" hidden role="status" style="margin-top:1rem">Prototype: nothing was sent. The live site submits to its existing form handler.</div>
+  </form></div></div></dialog>
+<dialog id="dlg-demo" class="dlg-live dlg-wide" aria-labelledby="dd"><div class="dlg"><button class="dlg-x" data-close aria-label="Close"><span data-icon="x"></span></button>
+  <h2 id="dd">Book your RPM platform demo</h2><p class="lead">30-min walkthrough for your group: RPM + CCM, EHR integration and a 4-hour go-live plan.</p>
+  <div class="loadbox" data-load role="status"><span class="spin" aria-hidden="true"></span><span>Loading calendar...</span></div>
+  <div data-ready hidden><div id="sched" class="sched"></div></div>
+</div></dialog>
+<dialog id="dlg-report" aria-labelledby="dr"><div class="dlg"><button class="dlg-x" data-close aria-label="Close"><span data-icon="x"></span></button>
+  <h2 id="dr">Get my free revenue report</h2><p class="lead">Enter your details below to reveal it + get custom pricing</p>
+  <form data-lead novalidate id="report-form">
+    <div class="field"><label for="r-n">Name</label><input id="r-n" required autocomplete="name"><span class="err" role="alert"></span></div>
+    <div class="field"><label for="r-e">Work email</label><input id="r-e" type="email" required autocomplete="email"><span class="err" role="alert"></span></div>
+    <div class="field"><label for="r-l">Number of locations</label><input id="r-l" type="number" min="1" inputmode="numeric"><span class="err" role="alert"></span></div>
+    <button class="btn btn--primary" style="width:100%">Get my free revenue report</button>
+    <div class="toast" hidden role="status" style="margin-top:1rem">Prototype: nothing was sent. Your estimate is now revealed.</div>
+  </form></div></dialog>
+
+<script src="js/shared.js"></script>
+<script src="js/site.js"></script>
+<script src="js/app.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

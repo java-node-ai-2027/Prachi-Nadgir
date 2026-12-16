@@ -1,0 +1,119 @@
+/* =========================================================
+   Product components – used by BOTH the website mocks and the
+   real dashboard so the two read as one product.
+   Container queries keep every component fluid at any width.
+   ========================================================= */
+
+/* "Chart sheet": the product surface. Teal header rule, tighter corners. */
+.sheet{background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:0 0 var(--r-sheet) var(--r-sheet);min-width:0}
+.sheet-h{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;border-bottom:1px solid var(--line-2)}
+.sheet-h h2,.sheet-h h3,.sheet-h h4{font-size:1rem;letter-spacing:-.01em}
+.sheet-b{padding:1.1rem}
+
+/* Patient banner */
+.pt-banner{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center}
+.pt-banner .av{width:46px;height:46px;font-size:.95rem}
+.pt-banner h3{font-size:1.2rem}
+.pt-banner .meta{font-family:var(--font-data);font-size:.8rem;color:var(--ink-3)}
+.pt-banner .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-left:auto;align-items:center}
+
+/* Call card */
+.callcard{background:var(--teal-deep);color:#fff;border-radius:var(--r-sheet);padding:1rem 1.1rem;display:grid;gap:.9rem;min-width:0}
+.callcard .cc-who{font-weight:800}
+.callcard .from{font-size:.82rem;color:#BFE0D6}
+.callcard .timer{font-family:var(--font-data);font-size:1.7rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.callrow{display:flex;gap:.5rem;flex-wrap:wrap}
+.cbtn{min-height:44px;padding:.4rem 1rem;border-radius:99px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:800;font-size:.85rem;transition:background-color .15s}
+.cbtn:hover{background:rgba(255,255,255,.14)}
+.cbtn--end{background:#D0382F;border-color:#D0382F}
+.cbtn--end:hover{background:#B3261E}
+
+/* Connected devices */
+.devlist{display:grid}
+.devrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--line-2)}
+.devrow:first-child{border-top:0}
+.devrow img{width:44px;height:44px;border-radius:10px;background:var(--mint-3);object-fit:contain}
+.devrow b{display:block;font-weight:800;line-height:1.25}
+.devrow small{color:var(--ink-3);font-size:.78rem}
+.devrow .val{font-family:var(--font-data);font-weight:700;text-align:right;font-variant-numeric:tabular-nums;line-height:1.25}
+.devrow .val small{display:block;font-weight:500}
+
+/* AI Scriber */
+.scribe .note{font-size:.92rem;color:var(--ink-2);background:var(--mint-3);border-left:3px solid var(--teal);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:.6rem 0 .9rem}
+.cpts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 1rem}
+.cpt{font-family:var(--font-data);font-weight:700;font-size:.8rem;background:#fff;border:1.5px solid var(--teal);color:var(--teal-deep);border-radius:6px;padding:.1rem .55rem}
+.label-s{font-size:.8rem;font-weight:700;color:var(--ink-3)}
+
+/* Vital tiles */
+.vtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.6rem;container-type:inline-size}
+@media(min-width:620px){.vtiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.vtile{background:#fff;border:1px solid var(--line);border-radius:var(--r-sheet);padding:.8rem .95rem;min-width:0;margin-bottom:.6rem;grid-row:span 3;display:grid;grid-template-rows:subgrid;align-content:start;row-gap:0}
+.vtile small{display:block;color:var(--ink-3);font-size:.78rem;font-weight:700;line-height:1.25;align-self:end;padding-bottom:.3rem}
+.vtile b{display:block;font-family:var(--font-data);font-size:clamp(1.25rem,5.2cqi,1.9rem);letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.vtile .d{display:block;padding-top:.2rem;font-family:var(--font-data);font-size:.78rem;font-weight:600;color:var(--teal)}
+
+/* Segmented filter */
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg button,.seg span{min-height:40px;display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .9rem;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:.84rem;color:var(--ink-2);transition:background-color .15s,border-color .15s,color .15s}
+.seg button:hover{border-color:var(--teal)}
+.seg [aria-pressed=true],.seg .on{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+.seg .n{font-family:var(--font-data);font-size:.78rem;background:rgba(17,25,42,.08);border-radius:99px;padding:0 .45rem}
+.seg [aria-pressed=true] .n,.seg .on .n{background:rgba(255,255,255,.2)}
+
+/* Mini tabs (Upload File / EHR Import / Manual Entry) */
+.mtabs{display:flex;gap:.25rem;border-bottom:2px solid var(--line-2);flex-wrap:wrap}
+.mtabs span{padding:.5rem .9rem;font-weight:800;font-size:.85rem;color:var(--ink-3);margin-bottom:-2px;border-bottom:2px solid transparent}
+.mtabs .on{color:var(--teal);border-color:var(--teal)}
+.drop{border:2px dashed var(--teal);border-radius:var(--r-sheet);background:var(--mint-3);padding:1.5rem 1rem;text-align:center;display:grid;gap:.25rem;justify-items:center}
+.drop .ico{width:2rem;height:2rem;color:var(--teal)}
+.drop b{font-weight:800}.drop small{color:var(--ink-3)}
+.prog-l{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;font-weight:700;margin-bottom:.4rem}
+.prog{height:10px;border-radius:99px;background:var(--mint-2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);border-radius:99px}
+
+/* Device library */
+.libsearch{display:flex;align-items:center;gap:.6rem;border:2px solid var(--line);border-radius:var(--r-ctl);padding:.55rem .8rem;color:var(--ink-3);font-size:.9rem;background:#fff;min-height:48px}
+.libsearch input{border:0;outline:0;flex:1;min-width:0;background:none;font-size:.9rem}
+.libsearch:focus-within{outline:3px solid var(--focus);outline-offset:1px}
+.libgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media(min-width:620px){.libgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.libitem{border:1px solid var(--line);border-radius:var(--r-sheet);padding:.8rem .6rem;text-align:center;font-weight:800;font-size:.82rem;line-height:1.25;background:#fff;display:grid;gap:.5rem;justify-items:center;align-content:start}
+.libitem img{width:52px;height:52px;object-fit:contain}
+.libitem .ph{width:52px;height:52px;border-radius:12px;background:var(--mint-2);display:grid;place-items:center;color:var(--teal-deep)}
+
+/* Reminder form */
+.rem{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.rem > *{min-width:0}
+.rem .field{margin-bottom:.6rem}
+.rem select,.rem input{min-height:44px}
+.preview{border:1px solid var(--line);border-radius:var(--r-sheet);overflow:hidden;background:#fff}
+.preview .tabs{display:flex;border-bottom:1px solid var(--line-2)}
+.preview .tabs span{flex:1;text-align:center;padding:.5rem;font-weight:800;font-size:.8rem;color:var(--ink-3)}
+.preview .tabs .on{color:var(--teal);box-shadow:inset 0 -2px var(--teal)}
+.preview .body{padding:1rem;display:grid;gap:.6rem;font-size:.9rem}
+.preview .brand{height:22px;width:auto}
+.preview .cta{justify-self:start}
+
+/* Care queue */
+.queue{display:grid}
+.qrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.75rem 0;border-top:1px solid var(--line-2)}
+.qrow:first-child{border-top:0}
+.qrow b{display:block;font-weight:800;line-height:1.25}
+.qrow small{color:var(--ink-3);font-size:.8rem}
+.qrow time{font-family:var(--font-data);font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
+
+/* Phone (patient app) */
+.phone{width:min(100%,250px);margin-inline:auto;background:#fff;border:8px solid var(--ink);border-radius:34px;padding:.95rem .85rem 1.1rem;display:grid;gap:.7rem;box-shadow:var(--shadow-2)}
+.phone .top{display:flex;justify-content:space-between;align-items:center}
+.phone .top img{height:16px;width:auto}
+.phone .hi{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;display:flex;gap:.5rem;align-items:center}
+.phone .hi .av{width:30px;height:30px;font-size:.7rem}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.55rem .65rem;border:1px solid var(--line-2);border-radius:10px;background:var(--mint-3);font-size:.78rem}
+.pr b{display:block;font-weight:800;font-size:.8rem}.pr small{color:var(--ink-3);font-size:.68rem}
+.pr .v{font-family:var(--font-data);font-weight:700;font-size:1rem}
+.phone .calling{background:var(--teal-deep);color:#fff;border-radius:10px;padding:.6rem .7rem;font-size:.75rem}
+.phone .calling b{display:block;font-size:.8rem}
+.phone .ok{font-size:.8rem;font-weight:700;color:var(--teal-deep)}
+.phone .p-foot{font-size:.7rem;font-weight:800;color:var(--ink-3);text-align:center}
+
+@supports not (grid-template-rows:subgrid){.vtile{display:block}.vtile small{min-height:2.5em}}

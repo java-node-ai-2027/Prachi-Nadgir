@@ -1,0 +1,125 @@
+/* =========================================================
+   Medarch design system – base tokens + primitives
+   Tokens come from the live Medarch site: brand #1E7668,
+   ink #11192A, secondary ink #46505F, mint #E8F3F0, Manrope.
+   Shared by the website and the dashboard section (both live in index.html).
+   ========================================================= */
+:root{
+  --teal:#1E7668;          /* brand green (live site --m-brand) */
+  --teal-hover:#186157;
+  --teal-deep:#0F3F37;     /* darker shade of brand for dark surfaces */
+  --teal-ink:#0A2B26;
+  --ink:#11192A;           /* live site --ink */
+  --ink-2:#46505F;         /* live site --ink2 */
+  --ink-3:#5E6877;
+  --mint:#E8F3F0;         /* live site mint */
+  --mint-2:#D3E8E1;
+  --mint-3:#F3F9F7;
+  --paper:#FAFCFB;
+  --white:#fff;
+  --line:#D6E3DF;
+  --line-2:#E7EFEC;
+  --amber:#F0B43C;         /* accent already used on the live site */
+  --amber-ink:#6E4300;
+  --amber-bg:#FFF1CF;
+  --red:#B3261E; --red-bg:#FDECEA;
+  --ok-bg:#D9F0E6;
+  --focus:#0B5FFF;
+
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-data:"Inter","Manrope",system-ui,sans-serif;
+
+  --r-sheet:10px;   /* chart sheets */
+  --r-stage:28px;   /* large stages */
+  --r-ctl:10px;
+  --shadow-1:0 1px 2px rgba(17,25,42,.06);
+  --shadow-2:0 18px 40px -22px rgba(15,63,55,.45);
+
+  --gutter:clamp(1rem,4.5vw,2.5rem);
+  --max:1240px;
+  --header-h:88px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 1rem)}
+body{margin:0;font-family:var(--font);font-size:1.0625rem;font-weight:500;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg,video{max-width:100%;height:auto}
+img{display:block}
+h1,h2,h3,h4{font-family:var(--font);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--teal);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+[tabindex="-1"]:focus-visible{outline:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:var(--r-ctl);font-weight:700}
+.skip:focus{top:1rem}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.data{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.ico{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.7rem 1.4rem;border-radius:var(--r-ctl);border:2px solid transparent;font-weight:800;font-size:.975rem;line-height:1.2;letter-spacing:-.005em;text-decoration:none;text-align:center;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.btn--primary{background:var(--teal);color:#fff}
+.btn--primary:hover{background:var(--teal-hover)}
+.btn--ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#fff}
+.btn--soft{background:var(--mint);color:var(--teal-deep)}
+.btn--soft:hover{background:var(--mint-2)}
+.btn--light{background:#fff;color:var(--teal-deep)}
+.btn--light:hover{background:var(--mint)}
+.btn--line-light{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+.btn--line-light:hover{background:rgba(255,255,255,.12)}
+.btn--danger{background:var(--red);color:#fff}
+.btn--sm{min-height:40px;padding:.4rem .9rem;font-size:.85rem}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.arrow-link{font-weight:800;text-decoration:none;display:inline-flex;gap:.4rem;align-items:center;border-bottom:2px solid currentColor;padding-bottom:1px}
+.arrow-link:hover{color:var(--teal-hover)}
+
+/* ---------- Chips / status ---------- */
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.18rem .65rem;border-radius:99px;font-size:.78rem;font-weight:800;background:var(--mint);color:var(--teal-deep);white-space:nowrap;line-height:1.5}
+.chip--ok{background:var(--ok-bg)}
+.chip--amber{background:var(--amber-bg);color:var(--amber-ink)}
+.chip--red{background:var(--red-bg);color:var(--red)}
+.chip--ink{background:var(--ink);color:#fff}
+
+/* ---------- Tables ---------- */
+.tscroll{position:relative;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-sheet);-webkit-overflow-scrolling:touch}
+.tscroll:focus-visible{outline-offset:-3px}
+table{width:100%;border-collapse:collapse;font-family:var(--font-data);font-size:.875rem;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:700;color:var(--ink-3);font-size:.78rem;padding:.75rem 1rem;background:var(--mint-3);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:.8rem 1rem;border-top:1px solid var(--line-2);vertical-align:middle}
+tbody tr:first-child td{border-top:0}
+.nw{white-space:nowrap}
+.pt-cell{display:flex;align-items:center;gap:.7rem;min-width:0}
+.pt-cell img,.av{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:var(--mint)}
+.pt-cell b{display:block;line-height:1.2;font-weight:700}
+.pt-cell small{color:var(--ink-3);font-size:.75rem}
+.av{display:grid;place-items:center;font-weight:800;font-size:.78rem;color:var(--teal-deep);background:var(--mint-2)}
+
+/* ---------- Forms ---------- */
+.field{display:grid;gap:.4rem;margin-bottom:1rem}
+.field label,.field .lab{font-weight:800;font-size:.9rem}
+.field input,.field select{min-height:48px;width:100%;padding:.55rem .85rem;border:2px solid var(--line);border-radius:var(--r-ctl);background:#fff;transition:border-color .15s}
+.field input:hover,.field select:hover{border-color:var(--ink-3)}
+.field input:focus,.field select:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--focus)}
+.field input[aria-invalid=true]{border-color:var(--red)}
+.field .err{color:var(--red);font-size:.82rem;font-weight:700;min-height:1.1em}
+.hint{font-size:.85rem;color:var(--ink-3)}
+.toast{background:var(--ok-bg);color:var(--teal-deep);padding:.8rem 1rem;border-radius:var(--r-ctl);font-weight:700;font-size:.92rem}
+
+/* ---------- Dialog ---------- */
+dialog{border:0;padding:0;border-radius:20px;width:min(540px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);color:var(--ink);box-shadow:0 30px 80px -20px rgba(10,43,38,.55)}
+dialog::backdrop{background:rgba(10,43,38,.6)}
+dialog[open]{animation:dlg .16s ease-out}
+@keyframes dlg{from{opacity:0}to{opacity:1}}
+.dlg{padding:clamp(1.25rem,4vw,2.25rem);position:relative}
+.dlg h2{font-size:1.6rem;margin-bottom:.4rem;padding-right:2.5rem}
+.dlg p.lead{color:var(--ink-2);margin-bottom:1.25rem;font-size:.98rem}
+.dlg-x{position:absolute;right:.6rem;top:.6rem;width:44px;height:44px;border:0;background:none;border-radius:50%;color:var(--ink-2);display:grid;place-items:center}
+.dlg-x:hover{background:var(--mint)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
