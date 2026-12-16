@@ -724,4 +724,18 @@ Promise.resolve().then(() => {
   console.log("3. Promise (Microtask)");
 });
 
-console.log("4. Sync End");
+console.log("4. Sync End");  
+//JS Math  
+console.log(Math.E,Math.PI,Math.SQRT2 ,Math.SQRT1_2, Math.LN2,Math.LN10 ,Math.LOG2E,Math.LOG10E )  
+console.log(Math.round(3.3),Math.ceil(7),Math.floor(7.8),Math.trunc(8.9),Math.pow(8,2),Math.min(100,-45,89,20,11),Math.max(200,89,23,11,90),Math.sign(-8),Math.sqrt(67),Math.random(),Math.abs(9.0),Math.sin(90*Math.PI/180),Math.cos(90*Math.PI/180),Math.log2(8),Math.log10(100))  
+// interpreter has fast startup time and slow execution time
+
+//JS Dates
+const date = new Date("2026-12-16")
+console.log(date)
+let msec = Date.parse("December 16, 2026");
+console.log(msec)
+const dates = new Date(msec);
+console.log(dates)
+console.log(date.getFullYear(),date.getMonth(),date.getDay(),date.getDate(),date.getHours(),date.getMinutes(),date.getMilliseconds(),date.getTime())
+//toLocaleDateString()  ,toJSON(),toLocaleString(),toLocaleTimeString(),getTimezoneOffset()->get the time diff bet utc and local time in min
