@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    <header>
+        <div class="heading-part">
+            <i class="fa-solid fa-users" id="heading-part-icon"></i>
+            <h1>User Management Dashboard</h1>
+        </div>
+        
+        <div class="second-card-part">
+           
+        <div class="card1">
+            Total Users
+        </div>
+        <div class="card2">Active Users</div>
+        <div class="card3">Inactive Users</div>
+        <div class="card4">Active% and Inactive%</div>
+        <div class="card5">Male and Female</div>
+        </div>
+        <div class="bars">
+            <div class="search-bar">
+                <input type="search" name="search" id="search" placeholder="Search by name or email">
+            </div>
+            <div class="dropbox">
+                <select name="dropbox" id="dropb">
+                    <option value="All Status">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+    </header>
+    <section id="part1table">
+        <table border="2" class="tableone" style="width:100%">
+            <thead id="table-head">
+            <tr>
+                <th colspan="2">User ID</th>
+                <th colspan="2">Name</th>
+                <th colspan="2">Email</th>
+                <th colspan="2">Gender</th>
+                <th colspan="2">Status</th>
+            </tr>
+            </thead>
+            <tbody id="table-body">
+
+            </tbody>
+        </table>
+    </section>
+    
+</body>
+<script src="script.js"></script>
+</html>
