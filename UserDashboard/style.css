@@ -12,7 +12,9 @@ html,body{
 } */
 .heading-part{
    display: flex;
-   margin:50px;
+    margin: 24px auto;
+    align-items: center;
+    gap: 12px;
 }
 #heading-part-icon{
    font-size: 40px;
@@ -28,6 +30,7 @@ html,body{
     justify-content: center;
     gap: 70px;
     font-weight: 600;
+     flex-wrap: wrap;
 }
 
 .card1{
@@ -75,10 +78,11 @@ html,body{
 } */
 #part1table{
     width:75%;
-    margin-top:2%;
      display: flex;
      justify-content: center;
      align-content: center;
+     margin: 24px auto;
+     overflow-x: auto;
 }
 #table-body{
     font-family: monospace;
