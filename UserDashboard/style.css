@@ -1,0 +1,102 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height:100%;
+    width:100%;
+}
+/* body{
+    background-color: rgb(230, 244, 34);
+} */
+.heading-part{
+   display: flex;
+   margin:50px;
+}
+#heading-part-icon{
+   font-size: 40px;
+}
+#part1table{
+    margin-left:200px;
+}
+.bars{
+    display: flex;
+}
+.second-card-part{
+    display:flex;
+    justify-content: center;
+    gap: 70px;
+    font-weight: 600;
+}
+
+.card1{
+    border:2px solid black;
+    padding:10px;
+    border-radius: 5px;
+    background-color: coral;
+     font-family: monospace;
+}
+.card2{
+    border:2px solid black;
+      padding:10px;
+      border-radius: 5px;
+      background-color: cornsilk;
+       font-family: monospace;
+}
+.card3{
+    border:2px solid black;
+      padding:10px;
+      border-radius: 5px;
+      background-color: darkseagreen;
+       font-family: monospace;
+}
+.card4{
+    border:2px solid black;
+      padding:10px;
+      border-radius: 5px;
+      background-color: rgb(30, 255, 221);
+       font-family: monospace;
+}
+.card5{
+    border:2px solid black;
+      padding:10px;
+      border-radius: 5px;
+      background-color: ivory;
+       font-family: monospace;
+}
+.bars{
+    margin-top:30px;
+    margin-left:12em;
+}
+/* .tableone{
+    margin-top:2em;
+    margin-left:16em;
+} */
+#part1table{
+    width:75%;
+    margin-top:2%;
+     display: flex;
+     justify-content: center;
+     align-content: center;
+}
+#table-body{
+    font-family: monospace;
+    text-align: center;
+    /* font-weight:600; */
+    font-size: 1.5em;
+}
+#table-head{
+     font-family: monospace;
+    text-align: center;
+    font-weight:600;
+    font-size: 2em;
+    background-color: chartreuse;
+}
+#dropb{
+   margin-left:2rem;
+}
+h1{
+    font-family: monospace;
+    font-size: 2rem;
+}
