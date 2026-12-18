@@ -1,0 +1,78 @@
+--select datname from pg_database where datname=""
+
+create database customer
+
+drop database customer; 1st way
+--drop table if exists student; 2nd way
+
+--BACKUP DATABASE databasename
+--TO DISK = 'filepath'
+ --with differential;
+
+--SELECT current_database();
+
+//Create Table  
+create table student(
+stu_id int primary key,
+name varchar(400) not null,
+roll_no int,
+marks int,
+constraint uq unique(roll_no)); 
+
+//creating another table using exisiting table
+create table student1 as 
+select * from student
+
+//Truncate table
+truncate table student1;
+
+//alter table
+alter table students
+ add city varchar(20) not null default 'london'
+--drop column roll_no
+--rename column name to fullname
+--alter column fullname TYPE CHAR(20);
+--add constraint mark check (marks>40);
+--rename to students;
+
+//constraints
+//table 1
+create table Persons(
+personId int primary key,
+LastName varchar(200) not null,
+FirstName varchar(200) not null,	
+age int );
+
+//table2
+create table orders(
+orderId int primary key,
+personId int,
+constraint fk
+foreign key(personId)
+ references Persons(PersonID));  
+
+ //insert into 
+ create table customers(
+cusid int primary key,
+name varchar(300) not null,
+country varchar(300));
+
+insert into customers(cusid,name,country)
+values(001,'abc','mexico'),(011,'def','london'),(002,'efg','london'),(008,'hji','london');
+
+insert into student
+values(1001,'Alex',11,89),(1021,'giya',12,90),(1301,'keval',31,99),(1901,'shibu',1,100);
+delete from student where name='keval';
+delete from student ;
+
+//update and select
+
+select * from customers
+where country = "london";
+
+update customers 
+set name = 'riya' , country = 'london' 
+where cusid = 011;
+
+update Customers
+SET name='Ziya';
