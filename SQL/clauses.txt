@@ -1,0 +1,157 @@
+--groupby and aggrgate functions
+
+//table1
+create table employee (
+    id int primary key,
+    name varchar(50),
+    dept varchar(20),
+    salary int,
+    city varchar(50)
+);
+
+insert into employee (id, name, dept, salary, city)
+values
+(101, 'john', 'hr', 50000, 'new delhi'),
+(102, 'robin', 'qa', 60000, 'bangalore'),
+(103, 'alya', 'hr', 35000, 'chennai'),
+(104, 'yusuf', 'sys', 68000, 'hyderabad'),
+(105, 'ravi', 'sys', 62000, 'bangalore'),
+(106, 'raj', 'hr', 45000, 'chennai'),
+(107, 'jayant', 'sys', 25000, 'ranchi');
+
+select city,count(name) from employee group by city;
+
+select city, name, count(id) over (partition by city) as total_employees
+from employee;     
+
+--orderby 
+select * from employee
+order by salary asc;
+
+select * from employee
+order by salary desc;
+
+select * from employee
+order by name asc;
+
+select * from employee
+order by dept asc, salary desc;
+
+--limit (that only includes)
+select * from employee
+order by salary desc
+limit 3; 
+
+select * from employee
+limit 5;
+
+
+--offset (skip)
+select * from employee
+offset 3;
+
+select * from employee
+order by salary desc
+offset 3;
+
+select * from employee
+order by id
+limit 3 offset 2; --first skip 2 and then print 3  
+
+--distinct  
+select distinct dept
+from employee;
+
+select distinct city
+from employee;
+
+select distinct dept, city
+from employee;
+
+--sum 
+select dept, sum(salary) as total_salary
+from employee
+group by dept;
+
+--avg
+select dept, avg(salary) as average_salary
+from employee
+group by dept;
+
+--max
+select dept, max(salary) as highest_salary
+from employee
+group by dept;
+
+--min
+select dept, min(salary) as lowest_salary
+from employee
+group by dept;
+
+--having
+select dept, sum(salary) as total_salary
+from employee
+group by dept
+having sum(salary) > 100000; 
+
+select dept, avg(salary) as average_salary
+from employee
+group by dept
+having avg(salary) > 40000;  
+
+select city, count(id) as total_employees
+from employee
+group by city
+having count(id) >= 2;
+
+--like/between/in
+
+create table employees (
+    empid int primary key,
+    empname varchar(50),
+    age int,
+    salary int,
+    department varchar(50),
+    city varchar(50),
+    experience int
+);
+
+insert into employees
+(empid, empname, age, salary, department, city, experience)
+values
+(1, 'rahul', 24, 25000, 'it', 'pune', 1),
+(2, 'priya', 28, 45000, 'hr', 'mumbai', 4),
+(3, 'amit', 32, 60000, 'it', 'bangalore', 7),
+(4, 'sneha', 26, 35000, 'finance', 'pune', 3),
+(5, 'rohit', 35, 80000, 'sales', 'delhi', 10),
+(6, 'neha', 29, 50000, 'it', 'mumbai', 5),
+(7, 'karan', 23, 22000, 'sales', 'pune', 1),
+(8, 'anjali', 31, 70000, 'finance', 'delhi', 8),
+(9, 'vikas', 27, 40000, 'hr', 'bangalore', 3),
+(10, 'pooja', 30, 55000, 'it', 'pune', 6),
+(11, 'sachin', 38, 90000, 'sales', 'mumbai', 12);
+
+select * from employees
+where salary between 35000 and 60000;
+
+select * from employees
+where age between 25 and 30;
+
+select * from employees
+where experience between 3 and 8;  
+
+
+select * from employees
+where department in ('it', 'hr');  
+
+select * from employees
+where empname like 'a%';
+
+select * from employees
+where empname like '%a';
+
+select * from employees
+where empname like '%a%';
+
+select * from employees
+where empname like '_a%';

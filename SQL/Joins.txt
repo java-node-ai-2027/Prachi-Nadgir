@@ -1,0 +1,45 @@
+-Joins  
+
+
+//Table 1
+create table products(
+proID int primary key,
+prodName varchar(50),
+quantity int,
+price float);
+
+insert into products
+values(001,'dress',9,788),(111,'laptop',90,110000),(123,'mobile',89,78888),(167,'grocery',19,500);
+insert into products
+values(2000,'watch',100,900);
+
+//Table2
+create table orders_list(
+ordId int primary key,
+prodName varchar(50));
+
+insert into orders_list
+values(1111,'dress'),(1110,'laptop'),(1234,'mobile'),(1670,'grocery');
+insert into orders_list
+values(2000,'appliances');
+
+
+--inner join
+select * from products 
+inner join orders_list on products.prodName = orders_list.prodName;
+
+--left join
+select * from products 
+left join orders_list on products.prodName = orders_list.prodName;
+
+--right join
+select * from products 
+right join orders_list on products.prodName = orders_list.prodName;
+
+--full join
+select * from products 
+full join orders_list on products.prodName = orders_list.prodName;
+
+--self join
+select * from products A, products B
+where A.proID = B.proID
