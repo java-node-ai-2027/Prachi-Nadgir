@@ -1,0 +1,87 @@
+--views virtual table
+create table humans(
+name varchar(50),
+contactNo varchar(50),
+age int ,
+constraint age_check check(age>=18),
+constraint contactNo_check CHECK (LENGTH(contactNo) = 10)
+);
+
+insert into humans
+values('giri','8900674567',22),('raj','1234567890',23),('rajesh','0987654321',24);
+
+select * from humans;
+
+create view "Living_Beings" as 
+select name,contactNo
+from humans;
+
+select * from "Living_Beings";
+
+
+create table Products (
+    proid int primary key,
+    prodname varchar(50),
+    quantity int,
+    price float
+);
+insert into Products (proid, prodname, quantity, price)
+values
+    (101, 'keyboard', 25, 1200),
+    (102, 'mouse', 40, 650),
+    (103, 'monitor', 15, 8500),
+    (104, 'headphones', 30, 1800),
+    (105, 'printer', 10, 12500),
+    (106, 'smartwatch', 20, 4500),
+    (107, 'tablet', 12, 22000),
+    (108, 'speaker', 35, 2500),
+    (109, 'webcam', 18, 3200),
+    (110, 'usb drive', 50, 500);
+
+select * from Products;
+
+create view "goods" as
+select proid , prodname,quantity,price
+from Products
+where price>(select avg(price) from Products);
+
+select * from "goods";
+
+//drop view  
+drop view goods;
+
+//create or replace view
+create table courses (
+    courseid int primary key,
+    coursename varchar(100),
+    instructor varchar(50),
+    duration int,
+    fees float,
+    mode varchar(20)
+);
+
+insert into courses (courseid, coursename, instructor, duration, fees, mode)
+values
+    (301, 'python programming', 'amit', 3, 5000, 'online'),
+    (302, 'web development', 'priya', 4, 7500, 'offline'),
+    (303, 'data science', 'rahul', 6, 12000, 'online'),
+    (304, 'java programming', 'sneha', 3, 6000, 'offline'),
+    (305, 'cloud computing', 'rohan', 5, 10000, 'online'),
+    (306, 'cyber security', 'neha', 4, 8500, 'offline'),
+    (307, 'machine learning', 'karan', 6, 15000, 'online'),
+    (308, 'sql database', 'pooja', 2, 4000, 'offline');
+
+select * from courses;
+
+create view "course" as
+select courseid,coursename,instructor
+from courses;
+
+select * from course;
+
+create or replace view "course" as
+select courseid,coursename,instructor,duration,fees,mode
+from courses;
+
+select * from course;
+
