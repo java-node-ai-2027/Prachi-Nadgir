@@ -1,0 +1,150 @@
+//create or use existing db
+use CollegeDB  
+
+//collection
+db.createCollection("Students")
+
+//insert operations
+db.Students.insertOne({
+  name: "Prachi",
+  age: 21,
+  city: "Pune"
+})
+
+db.Students.insertMany([
+  {
+    studentId: 101,
+    name: "Prachi",
+    age: 21,
+    gender: "Female",
+    city: "Pune",
+    marks: 85,
+    department: "CSE",
+    status: "Active"
+  },
+  {
+    studentId: 102,
+    name: "Rahul",
+    age: 22,
+    gender: "Male",
+    city: "Mumbai",
+    marks: 72,
+    department: "IT",
+    status: "Active"
+  },
+  {
+    studentId: 103,
+    name: "Sneha",
+    age: 20,
+    gender: "Female",
+    city: "Pune",
+    marks: 91,
+    department: "CSE",
+    status: "Inactive"
+  },
+  {
+    studentId: 104,
+    name: "Amit",
+    age: 23,
+    gender: "Male",
+    city: "Solapur",
+    marks: 65,
+    department: "ENTC",
+    status: "Active"
+  },
+  {
+    studentId: 105,
+    name: "Priya",
+    age: 21,
+    gender: "Female",
+    city: "Mumbai",
+    marks: 78,
+    department: "IT",
+    status: "Inactive"
+  }
+])
+
+
+//find -> display
+db.Students.find()
+
+db.Students.find({
+  city: "Pune"
+})
+
+db.Students.find({
+  department: "CSE"
+})
+
+db.Students.findOne({
+  name: "Prachi"
+})
+
+db.Students.find(
+  {},
+  {
+    name: 1,
+    marks: 1
+  }
+)
+  //hide id
+db.Students.find(
+  {},
+  {
+    name: 1,
+    age: 1,
+    _id: 0
+  }
+)
+
+db.Students.findOneAndUpdate(
+  { name: "Prachi" },
+  {
+    $set: {
+      marks: 95
+    }
+  },
+  {
+    returnDocument: "after"
+  }
+)
+
+db.Students.findOneAndReplace(
+  { studentId: 103 },
+  {
+    studentId: 103,
+    name: "Sneha Patil",
+    age: 21,
+    city: "Pune",
+    department: "IT"
+  },
+  {
+    returnDocument: "after"
+  }
+)
+
+//update operations
+
+db.Students.updateOne(
+  { name: "Prachi" },
+  {
+    $set: {
+      city: "Mumbai"
+    }
+  }
+)
+
+db.Students.updateMany(
+  { status: "Inactive" },
+  {
+    $set: {
+      status: "Active"
+    }
+  }
+)
+
+//show collections
+show collections
+
+//show db
+show dbs
