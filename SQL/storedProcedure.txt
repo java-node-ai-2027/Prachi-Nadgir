@@ -1,0 +1,89 @@
+create table courses (
+    courseid int primary key,
+    coursename varchar(100),
+    instructor varchar(50),
+    duration int,
+    fees float,
+    mode varchar(20)
+);
+
+insert into courses (courseid, coursename, instructor, duration, fees, mode)
+values
+    (301, 'python programming', 'amit', 3, 5000, 'online'),
+    (302, 'web development', 'priya', 4, 7500, 'offline'),
+    (303, 'data science', 'rahul', 6, 12000, 'online'),
+    (304, 'java programming', 'sneha', 3, 6000, 'offline'),
+    (305, 'cloud computing', 'rohan', 5, 10000, 'online'),
+    (306, 'cyber security', 'neha', 4, 8500, 'offline'),
+    (307, 'machine learning', 'karan', 6, 15000, 'online'),
+    (308, 'sql database', 'pooja', 2, 4000, 'offline');
+
+select * from courses;
+
+--update fees
+
+create or replace procedure updatecoursefees(
+in p_courseid int,
+    in p_fees float
+)
+language plpgsql
+as $$
+begin
+    update courses
+    set fees = p_fees
+    where courseid = p_courseid;
+end;
+$$;
+
+call updatecoursefees(302, 9000);
+
+select * from courses
+where courseid = 302;
+
+--delete course
+create or replace procedure deleteCourse(
+in p_courseid int)
+language plpgsql
+as $$
+begin
+   delete from courses
+      where courseid = p_courseid;
+ end;
+ $$;
+call deleteCourse(304)
+
+select * from courses
+
+--delete a procedure
+drop procedure deletecourse(int)
+
+create or replace function getcoursesbycoursename(
+    p_coursename varchar(100)
+)
+returns table (
+    courseid int,
+    coursename varchar(100),
+    instructor varchar(50),
+    duration int,
+    fees float,
+    mode varchar(20)
+)
+language plpgsql
+as $$
+begin
+    return query
+    select
+        c.courseid,
+        c.coursename,
+        c.instructor,
+        c.duration,
+        c.fees,
+        c.mode
+    from courses c
+    where c.coursename = p_coursename;
+end;
+$$;
+
+
+
+
