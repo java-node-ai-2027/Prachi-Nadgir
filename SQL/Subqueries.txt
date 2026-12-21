@@ -1,0 +1,95 @@
+create table products1 (
+    productid int primary key,
+    productname varchar(100),
+    category varchar(50),
+    quantity int,
+    price float
+);
+insert into products1 (productid, productname, category, quantity, price)
+values
+    (101, 'laptop', 'electronics', 10, 55000),
+    (102, 'mobile', 'electronics', 15, 25000),
+    (103, 'shirt', 'clothing', 20, 1200),
+    (104, 'jeans', 'clothing', 12, 1800),
+    (105, 'headphones', 'electronics', 25, 2000),
+    (106, 'shoes', 'footwear', 18, 2500),
+    (107, 'watch', 'accessories', 8, 3500),
+    (108, 'keyboard', 'electronics', 30, 1500);
+
+select * from products1;   
+
+
+create table customers1 (
+    customerid int primary key,
+    customername varchar(100),
+    email varchar(100),
+    phone varchar(15),
+    city varchar(50),
+    no_of_orders int default 0
+);
+
+insert into customers1
+(customerid, customername, email, phone, city)
+values
+(1, 'amit', 'amit@gmail.com', '9876543210', 'pune'),
+(2, 'priya', 'priya@gmail.com', '9876543211', 'mumbai'),
+(3, 'rahul', 'rahul@gmail.com', '9876543212', 'solapur'),
+(4, 'sneha', 'sneha@gmail.com', '9876543213', 'pune'),
+(5, 'rohan', 'rohan@gmail.com', '9876543214', 'nashik');
+
+select * from customers1;
+
+create table orders1 (
+    orderid int primary key,
+    customerid int,
+    productname varchar(100),
+    quantity int,
+    total_amount float,
+    order_date timestamp default current_timestamp,
+    foreign key (customerid) references customers1(customerid)
+);
+
+insert into orders1
+(orderid, customerid, productname, quantity, total_amount)
+values
+(101, 1, 'laptop', 1, 55000),
+(102, 1, 'mouse', 2, 1600),
+(103, 2, 'mobile', 1, 25000),
+(104, 3, 'keyboard', 1, 1500),
+(105, 3, 'monitor', 1, 12000),
+(106, 3, 'headphones', 2, 4000),
+(107, 4, 'shoes', 1, 2500),
+(108, 5, 'watch', 1, 3500);
+
+--Q1. Find all products whose price is greater than the average price of all products.
+select * from products1 where price >(select avg(price) from products1);
+
+--Q2. Find customers who have placed at least one order using IN
+select customername
+from customers1
+where customerid in (
+    select customerid
+    from orders1
+);
+
+select *
+from customers1 c
+where (
+    select count(*)
+    from orders1 o
+    where c.customerid = o.customerid
+) >= 1;
+
+--Q3. Find products that belong to the same category as the Laptop.
+select * from products1 where category = 'electronics';
+
+select *
+from products1
+where category in (
+    select category
+    from products1
+    where productname = 'laptop'
+);
+
+--Q4. Find customers who have never placed an order using NOT IN.
+select * from customers1 where customerid not in(select customerid from orders );
