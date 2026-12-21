@@ -1,0 +1,108 @@
+create table student_course (
+    student_id int,
+    student_name varchar(50),
+    subjects varchar(100)
+);
+
+insert into student_course values
+(101, 'Prachi', 'Java, Python'),
+(102, 'Rahul', 'C, Java'),
+(103, 'Sneha', 'Python, SQL');
+
+select * from student_course;
+
+--1nf conversion 
+create table student_1nf (
+    student_id int,
+    student_name varchar(50),
+    subject varchar(50)
+);
+
+insert into student_1nf values
+(101, 'Prachi', 'Java'),
+(101, 'Prachi', 'Python'),
+(102, 'Rahul', 'C'),
+(102, 'Rahul', 'Java'),
+(103, 'Sneha', 'Python'),
+(103, 'Sneha', 'SQL');
+
+select * from student_1nf;
+
+--2nf
+
+create table student_2nf (
+    student_id int primary key,
+    student_name varchar(50)
+);
+
+insert into student_2nf values
+(101, 'Prachi'),
+(102, 'Rahul'),
+(103, 'Sneha');
+
+create table enrollment (
+    student_id int,
+    subject varchar(50),
+    primary key (student_id, subject),
+    foreign key (student_id) references student_2nf(student_id)
+);
+
+insert into enrollment values
+(101, 'Java'),
+(101, 'Python'),
+(102, 'C'),
+(102, 'Java'),
+(103, 'Python'),
+(103, 'SQL');
+
+select
+    s.student_id,
+    s.student_name,
+    e.subject
+from student_2nf s
+inner join enrollment e
+on s.student_id = e.student_id;
+
+--3nf
+create table student_department (
+    student_id int primary key,
+    student_name varchar(50),
+    dept_id varchar(10),
+    dept_name varchar(50)
+);
+
+insert into student_department values
+(101, 'Prachi', 'D01', 'Computer'),
+(102, 'Rahul', 'D02', 'Mechanical'),
+(103, 'Sneha', 'D01', 'Computer');
+
+select * from student_department;
+
+create table student_3nf (
+    student_id int primary key,
+    student_name varchar(50),
+    dept_id varchar(10)
+);
+
+insert into student_3nf values
+(101, 'Prachi', 'D01'),
+(102, 'Rahul', 'D02'),
+(103, 'Sneha', 'D01');
+
+create table department (
+    dept_id varchar(10) primary key,
+    dept_name varchar(50)
+);
+
+insert into department values
+('D01', 'Computer'),
+('D02', 'Mechanical');
+
+select
+    s.student_id,
+    s.student_name,
+    d.dept_id,
+    d.dept_name
+from student_3nf s
+inner join department d
+on s.dept_id = d.dept_id;
