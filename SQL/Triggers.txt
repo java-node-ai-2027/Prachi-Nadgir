@@ -1,0 +1,85 @@
+create table users (
+    id int primary key,
+    name varchar(50),
+    email varchar(100),
+    updated_at timestamp
+);
+
+create or replace function update_timestamp()
+returns trigger
+language plpgsql
+as $$
+begin
+    new.updated_at = current_timestamp;
+    return new;
+end;
+$$;
+
+create trigger update_timestamp
+before update on users
+for each row
+execute function update_timestamp();
+
+insert into users (id, name, email)
+values (1, 'Amit', 'amit@example.com'), (2, 'Amita', 'amita@example.com'), (3, 'Amitji', 'amitji@example.com');
+
+update users
+set name = 'rahul'
+where id = 1;
+
+select * from users;
+
+--before
+create or replace function check_product_price()
+returns trigger
+language plpgsql
+as $$
+begin
+    if new.price < 0 then
+        raise exception 'price cannot be negative';
+    end if;
+
+    return new;
+end;
+$$;
+
+create trigger before_product_insert
+before insert on products
+for each row
+execute function check_product_price();  
+
+alter table products
+add column category varchar(50);
+
+insert into products
+values (109, 'mouse',20, 800,'electronics');
+
+insert into products
+values (110, 'monitor',10, -50000,'electronics');
+
+
+--after
+
+create trigger after_product_insert
+after insert on products
+for each row
+execute function check_product_price();  
+
+
+create or replace function uppercase_product_name()
+returns trigger
+language plpgsql
+as $$
+begin
+    new.productname = upper(new.productname);
+
+    return new;
+end;
+$$;
+
+create trigger before_product_inserting
+before insert on products
+for each row
+execute function uppercase_product_name();
+
+
