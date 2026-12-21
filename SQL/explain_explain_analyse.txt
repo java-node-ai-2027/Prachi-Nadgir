@@ -1,0 +1,23 @@
+--EXPLAIN and EXPLAIN ANALYZE are commands used to understand how PostgreSQL executes an SQL query and how much time it takes.
+--They help us analyse:
+--- Whether PostgreSQL is using an index or performing a sequential scan.
+--- How many rows PostgreSQL expects to retrieve.
+--- How many rows are actually retrieved.
+--- How much time a query takes.
+--- Whether a query needs optimization.
+--- Which operations consume more execution time.
+
+select * from employees;
+
+explain
+select *
+from employees
+where salary = 45000;
+
+create index idx_employee_salary
+on employees using btree (salary);
+
+explain analyze
+select *
+from employees
+where salary = 45000;
