@@ -1,0 +1,130 @@
+--indexing separate memory is allocated to that col , to optimize the sql queries we have indexing  consists of pointer that points the row
+--indexing creates a lookup table and pointer that points to the memory location of the row containing its col
+--B-trees data structure is used to store the indexing as it is a mulilevel format of tree-based indexing whicn has balanced binary search trees.
+--we can use indexing in read intensive database where many read queries hits
+--do not use indexing in write intensive,update intensive where many update insert  queries hits cause if u are iserting something into a table requires you to also insert that element into the lookup table which u also have to sort it.
+--clustered index and unclustered index---
+--root to data traversal
+--primary key -> primary index ->sparse->anchor->ordered file and key
+--cluster index->> block hanker->sparse->ordered file and non key
+--secondary index->unorderd file , key and non key  
+--btree-> - Equality searches (=)
+--- Range searches (>, <, >=, <=)
+--- Sorting (ORDER BY)
+--- Finding values between a range (BETWEEN)
+
+create table employees (
+    employee_id int primary key,
+    employee_name varchar(100),
+    salary numeric(10,2),
+    joining_date date,
+    department varchar(50)
+);
+
+insert into employees
+values
+(1, 'amit', 35000, '2022-01-10', 'it'),
+(2, 'priya', 45000, '2022-03-15', 'hr'),
+(3, 'rahul', 55000, '2023-02-20', 'it'),
+(4, 'sneha', 40000, '2023-06-12', 'finance'),
+(5, 'karan', 60000, '2024-01-05', 'it');
+
+create index idx_employee_salary
+on employees using btree (salary);
+
+select *
+from employees
+where salary > 40000;
+
+select *
+from employees
+where salary between 35000 and 55000;
+
+--BRIN 
+--It is useful for very large tables where data is physically stored in a similar order to the indexed column.
+--Common use cases:
+--- Log tables
+--- Transaction history
+--- Sensor readings
+--- Time-series data
+--- Large tables ordered by date or timestamp
+
+create table attendance (
+    attendance_id bigserial,
+    employee_id int,
+    attendance_date date,
+    status varchar(20)
+);
+
+insert into attendance
+(employee_id, attendance_date, status)
+values
+(101, '2024-01-01', 'present'),
+(102, '2024-01-02', 'absent'),
+(103, '2024-01-03', 'present'),
+(104, '2024-01-04', 'present'),
+(105, '2024-01-05', 'absent');
+
+create index idx_attendance_date
+on attendance using brin (attendance_date);
+
+select *
+from attendance
+where attendance_date between '2024-01-01' and '2024-01-03';
+
+--GiST Index (Generalized Search Tree)
+--It is a flexible indexing framework used for data types and searches that are not handled as naturally by ordinary B-tree indexes.
+--Common use cases:
+--- Geometric data
+--- Location and spatial searches
+--- Range data
+--- Full-text search
+--- Similarity searches using extensions such as pg_trgm 
+
+create table locations (
+    location_id int primary key,
+    location_name varchar(100),
+    coordinates point
+);
+
+insert into locations
+values
+(1, 'pune', point(18.5204, 73.8567)),
+(2, 'mumbai', point(19.0760, 72.8777)),
+(3, 'delhi', point(28.6139, 77.2090)),
+(4, 'bangalore', point(12.9716, 77.5946));
+
+create index idx_locations_coordinates
+on locations using gist (coordinates);
+
+select *
+from locations
+order by coordinates <-> point(18.5204, 73.8567)
+limit 2;
+
+create table employee_leaves (
+    leave_id int primary key,
+    employee_name varchar(100),
+    leave_period daterange
+);
+
+insert into employee_leaves
+values
+(1, 'amit', daterange('2026-01-01', '2026-01-05', '[)')),
+(2, 'priya', daterange('2026-01-10', '2026-01-15', '[)')),
+(3, 'rahul', daterange('2026-01-20', '2026-01-25', '[)'));
+
+create index idx_employee_leave_period
+on employee_leaves using gist (leave_period);
+
+select * from employee_leaves
+where leave_period &&
+daterange('2026-01-03', '2026-01-12', '[)'); 
+
+--PostgreSQL chooses a scan method depending on:
+--- Table size
+--- Number of matching records
+--- Available indexes
+--- Query conditions
+--- Estimated execution cost
+
