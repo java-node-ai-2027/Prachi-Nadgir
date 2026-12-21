@@ -1,0 +1,81 @@
+//$equal to
+db.Students.find({
+  city: { $eq: "Pune" }
+})
+
+// $ne:not equal to
+db.Students.find({
+  city: { $ne: "Pune" }
+})
+
+//$gt: greater than
+db.Students.find({
+  marks: { $gt: 80 }
+})
+
+//$gte: greater than or equal to
+db.Students.find({
+  marks: { $gte: 80 }
+})
+
+//$lt: less than
+db.Students.find({
+  marks: { $lt: 75 }
+})
+
+//$lte:less than or equal to
+db.Students.find({
+  marks: { $lte: 75 }
+})
+
+//$in: included
+db.Students.find({
+  city: {
+    $in: ["Pune", "Mumbai"]
+  }
+})
+
+//$nin: not in (excluded the specified)
+db.Students.find({
+  city: {
+    $nin: ["Pune", "Mumbai"]
+  }
+})
+
+//Logical operations
+
+//$and - all true
+db.Students.find({
+  $and: [
+    { department: "CSE" },
+    { marks: { $gt: 80 } }
+  ]
+})
+
+//$or - anyone true
+db.Students.find({
+  $or: [
+    { department: "CSE" },
+    { department: "IT" }
+  ]
+})
+
+//$not-negation
+db.Students.find({
+  marks: {
+    $not: { $gt: 80 }
+  }
+})
+
+//$nor-neither true
+db.Students.find({
+  $nor: [
+    { department: "CSE" },
+    { department: "IT" }
+  ]
+})
+
+//$type
+db.Students.find({
+  age: { $type: "number" }
+})
