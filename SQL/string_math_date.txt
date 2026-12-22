@@ -1,0 +1,123 @@
+create table employees_detail (
+    employee_id int primary key,
+    employee_name varchar(100),
+    email varchar(100),
+    department varchar(50),
+    salary numeric(10,2),
+    joining_date date
+);
+
+insert into employees_detail
+(employee_id, employee_name, email, department, salary, joining_date)
+values
+(1, 'prachi nadgir', 'prachi@gmail.com', 'development', 45000, '2024-01-15'),
+(2, 'amit patil', 'amit@gmail.com', 'testing', 35000, '2023-06-10'),
+(3, 'priya sharma', 'priya@gmail.com', 'hr', 40000, '2022-09-20'),
+(4, 'rahul deshmukh', 'rahul@gmail.com', 'development', 55000, '2021-03-12'),
+(5, 'sneha kulkarni', 'sneha@gmail.com', 'testing', 30000, '2024-05-18'),
+(6, 'rohan joshi', 'rohan@gmail.com', 'marketing', 38000, '2023-11-25'),
+(7, 'neha shinde', 'neha@gmail.com', 'hr', 42000, '2022-04-08'),
+(8, 'karan more', 'karan@gmail.com', 'development', 60000, '2020-07-19'),
+(9, 'pooja desai', 'pooja@gmail.com', 'marketing', 32000, '2024-08-12'),
+(10, 'sagar kulkarni', 'sagar@gmail.com', 'testing', 48000, '2021-12-05');
+
+--string functions
+
+select upper(employee_name)
+from employees_detail;
+
+select lower('HELLO POSTGRESQL');
+
+select
+    employee_name,
+    length(employee_name) as name_length
+from employees_detail;
+
+select
+    concat(employee_name, ' works in ', department) as employee_details
+from employees_detail;
+
+select concat_ws(' | ', employee_name, department, email)
+from employees_detail;
+
+select
+    employee_name,
+    substring(employee_name from 1 for 5) as first_five_characters
+from employees_detail;
+
+select
+    employee_name,
+    replace(employee_name, ' ', '_') as modified_name
+from employees_detail;
+
+select position('sql' in 'postgresql');
+
+select split_part('prachi@gmail.com', '@', 1);
+
+
+--date and time function 
+
+select current_date;
+
+select current_time;
+
+select current_timestamp;
+
+select current_time;
+
+select extract(year from date '2026-12-21');
+
+select
+    extract(hour from timestamp '2026-12-21 10:30:45') as hours,
+    extract(minute from timestamp '2026-12-21 10:30:45') as minutes,
+    extract(second from timestamp '2026-12-21 10:30:45') as seconds;
+
+select
+    employee_name,
+    joining_date,
+    age(current_date, joining_date) as experience
+from employees_detail;
+
+select date '2026-12-21' + 5;
+
+select date '2026-12-21' - 5;
+
+select date '2026-12-21' - date '2026-12-01';
+
+select current_timestamp + interval '2 hours';
+
+select current_date - interval '1 month';
+
+select current_date + interval '1 year';
+
+select date_trunc('month', timestamp '2026-12-21 10:30:45');
+
+
+select to_char(current_date, 'dd month yyyy');
+
+select to_date('21-12-2026', 'dd-mm-yyyy');
+
+--math function
+
+select abs(25);
+select abs(-25);
+select ceil(10.25);
+select floor(10.90);
+select round(12.567, 2);
+select
+    employee_name,
+    salary,
+    round(salary / 12, 2) as monthly_salary
+from employees_detail;
+select power(2, 3);
+select sqrt(64);
+select mod(10, 3);
+select sign(25);
+select random();
+select greatest(10, 20, 30, 15);
+select least(10, 20, 30, 15);
+select div(10, 3);
+select exp(2);
+select ln(10);
+
+

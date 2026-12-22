@@ -1,0 +1,60 @@
+--BEGIN, COMMIT and ROLLBACK are transaction control commands in PostgreSQL.
+
+create table accounts (
+    account_id int primary key,
+    account_holder varchar(50),
+    balance numeric(10,2)
+);
+
+insert into accounts
+values
+(1, 'amit', 20000),
+(2, 'priya', 10000);
+
+select * from accounts;
+
+--update accounts
+--set balance = balance - 5000
+--where account_id = 1;
+--
+--update accounts
+--set balance = balance + 5000
+--where account_id = 2;
+
+begin;
+
+update accounts
+set balance = balance - 5000
+where account_id = 1;
+
+update accounts
+set balance = balance + 5000
+where account_id = 2;
+
+commit;
+
+rollback;
+
+select * from accounts;
+
+
+begin;
+
+update employees
+set salary = 50000
+where employee_id = 1;
+
+savepoint salary_update;
+
+update employees
+set salary = 40000
+where employee_id = 2;
+
+rollback to savepoint salary_update;
+
+commit;
+
+--begin transaction isolation level serializable;
+--PostgreSQL records the necessary transaction changes in its log so that committed data can be recovered after a crash.
+
+

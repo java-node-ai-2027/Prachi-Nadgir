@@ -1,0 +1,80 @@
+create table employees_2025 (
+    employee_id int,
+    employee_name varchar(50),
+    department varchar(50)
+);
+insert into employees_2025
+values
+(1, 'amit', 'development'),
+(2, 'priya', 'testing'),
+(3, 'rahul', 'hr'),
+(4, 'sneha', 'marketing'),
+(5, 'rohan', 'development');
+
+select * from employees_2025
+
+create table employees_2026 (
+    employee_id int,
+    employee_name varchar(50),
+    department varchar(50)
+);
+
+insert into employees_2026
+values
+(3, 'rahul', 'hr'),
+(4, 'sneha', 'marketing'),
+(5, 'rohan', 'development'),
+(6, 'neha', 'testing'),
+(7, 'karan', 'development');
+
+select * from employees_2026
+
+
+select employee_id, employee_name, department
+from employees_2025
+
+union
+
+select employee_id, employee_name, department
+from employees_2026;
+
+
+select employee_name
+from employees_2025
+
+union all
+
+select employee_name
+from employees_2026;
+
+
+select employee_name
+from employees_2025
+
+intersect
+
+select employee_name
+from employees_2026;
+
+select employee_name
+from employees_2025
+
+intersect all
+
+select employee_name
+from employees_2026;
+
+select employee_name
+from employees_2025
+except
+
+select employee_name
+from employees_2026;
+
+select employee_name
+from employees_2025
+
+except all
+
+select employee_name
+from employees_2026;
