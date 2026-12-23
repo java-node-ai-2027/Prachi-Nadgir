@@ -1,0 +1,94 @@
+#compound index
+
+db.users.createIndex({
+    gender: 1,
+    status: 1
+});
+o/p -> gender_1_status_1
+
+
+#text index
+
+# inserted documents using insertMany
+db.products.insertMany([
+    {
+        name: "Laptop",
+        description: "High performance gaming laptop"
+    },
+    {
+        name: "Mobile",
+        description: "Android smartphone with good camera"
+    },
+    {
+        name: "Gaming Mouse",
+        description: "Wireless gaming mouse"
+    }
+]);
+
+o/p ->{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2a5926cc2affa45d759728'),
+    '1': ObjectId('6b2a5926cc2affa45d759729'),
+    '2': ObjectId('6b2a5926cc2affa45d75972a')
+  }
+}
+
+# creating text index
+db.products.createIndex({
+    description: "text"
+});
+description_text
+
+
+db.products.find({
+    $text: {
+        $search: "gaming"
+    }
+});
+
+
+o/p -> {
+  _id: ObjectId('6b2a5926cc2affa45d75972a'),
+  name: 'Gaming Mouse',
+  description: 'Wireless gaming mouse'
+}  
+
+{
+  _id: ObjectId('6b2a5926cc2affa45d759728'),
+  name: 'Laptop',
+  description: 'High performance gaming laptop'
+}
+
+
+db.products.find({
+    $text: {
+        $search: "gaming laptop"
+    }
+});
+
+
+o/p-> {
+  _id: ObjectId('6b2a5926cc2affa45d75972a'),
+  name: 'Gaming Mouse',
+  description: 'Wireless gaming mouse'
+}
+
+{
+  _id: ObjectId('6b2a5926cc2affa45d759728'),
+  name: 'Laptop',
+  description: 'High performance gaming laptop'
+}
+
+
+db.products.find({
+    $text: {
+        $search: "\"gaming laptop\""
+    }
+});
+
+o/p->{
+  _id: ObjectId('6b2a5926cc2affa45d759728'),
+  name: 'Laptop',
+  description: 'High performance gaming laptop'
+}

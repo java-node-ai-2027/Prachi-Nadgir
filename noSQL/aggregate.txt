@@ -1,0 +1,182 @@
+#creating or using the existing db
+
+use exampleDB
+
+o/p ->  switched to db exampleDB
+
+#creating collection Students
+
+db.createCollection("Students")
+
+o/p -> { ok: 1 }  
+
+example 1:
+
+#adding documents using insertMany
+
+db.Students.insertMany([{
+student_id: "P0001",
+class: 101,
+section: "A",
+course_fee: 12
+}, 
+{
+student_id: "P0002",
+class: 102,
+section: "A",
+course_fee: 8
+}, 
+{
+student_id: "P0002",
+class: 101,
+section: "A",
+course_fee: 12
+},
+{
+student_id: "P0004",
+class: 103,
+section: "B",
+course_fee: 19
+}  ])
+
+o/p -> {
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2a2b47cc2affa45d75971c'),
+    '1': ObjectId('6b2a2b47cc2affa45d75971d'),
+    '2': ObjectId('6b2a2b47cc2affa45d75971e'),
+    '3': ObjectId('6b2a2b47cc2affa45d75971f')
+  }
+}
+
+#using aggregate pipeline 
+
+db.Students.aggregate([
+		{ $match: { section: "A" } },
+		{ $group: { _id: "$student_id", total: {$sum: "$course_fee" }}} 
+			])
+
+
+o/p - > {
+  _id: 'P0001',
+  total: 12
+}
+
+{
+  _id: 'P0002',
+  total: 20
+}
+
+
+example 2: 
+
+#adding users documents using insertMany
+
+db.users.insertMany([
+    {
+        user_id: 1,
+        name: "Prachi",
+        email: "prachi@gmail.com",
+        gender: "female",
+        status: "active"
+    },
+    {
+        user_id: 2,
+        name: "Rahul",
+        email: "rahul@gmail.com",
+        gender: "male",
+        status: "active"
+    },
+    {
+        user_id: 3,
+        name: "Sneha",
+        email: "sneha@gmail.com",
+        gender: "female",
+        status: "inactive"
+    },
+    {
+        user_id: 4,
+        name: "Amit",
+        email: "amit@gmail.com",
+        gender: "male",
+        status: "active"
+    },
+    {
+        user_id: 5,
+        name: "Priya",
+        email: "priya@gmail.com",
+        gender: "female",
+        status: "inactive"
+    },
+    {
+        user_id: 6,
+        name: "Akash",
+        email: "akash@gmail.com",
+        gender: "male",
+        status: "inactive"
+    },
+    {
+        user_id: 7,
+        name: "Neha",
+        email: "neha@gmail.com",
+        gender: "female",
+        status: "active"
+    },
+    {
+        user_id: 8,
+        name: "Rohit",
+        email: "rohit@gmail.com",
+        gender: "male",
+        status: "inactive"
+    }
+]);
+
+
+o/p -> {
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2a3695cc2affa45d759720'),
+    '1': ObjectId('6b2a3695cc2affa45d759721'),
+    '2': ObjectId('6b2a3695cc2affa45d759722'),
+    '3': ObjectId('6b2a3695cc2affa45d759723'),
+    '4': ObjectId('6b2a3695cc2affa45d759724'),
+    '5': ObjectId('6b2a3695cc2affa45d759725'),
+    '6': ObjectId('6b2a3695cc2affa45d759726'),
+    '7': ObjectId('6b2a3695cc2affa45d759727')
+  }
+}
+
+#using aggregate pipeline for finding total users,active users and inactive users
+db.users.aggregate([
+    {
+        $group: {
+            _id: null,
+            totalUsers: { $sum: 1 },
+            activeUsers: {
+                $sum: {
+                    $cond: [{ $eq: ["$status", "active"] }, 1, 0]
+                }
+            },
+            inactiveUsers: {
+                $sum: {
+                    $cond: [{ $eq: ["$status", "inactive"] }, 1, 0]
+                }
+            }
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            totalUsers: 1,
+            activeUsers: 1,
+            inactiveUsers: 1
+        }
+    }
+]);
+
+
+o/p -> {
+  totalUsers: 8,
+  activeUsers: 4,
+  inactiveUsers: 4
+}

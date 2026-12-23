@@ -1,0 +1,121 @@
+# deleted a document whose id is 4
+db.users.deleteOne({
+    user_id: 4
+});
+
+o/p->{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+#displaying the documents
+db.users.find();
+
+o/p -> {
+  _id: ObjectId('6b2a3695cc2affa45d759720'),
+  user_id: 1,
+  name: 'Prachi',
+  email: 'prachi@gmail.com',
+  gender: 'female',
+  status: 'active'
+}
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759721'),
+  user_id: 2,
+  name: 'Rahul',
+  email: 'rahul@gmail.com',
+  gender: 'male',
+  status: 'active'
+}
+
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759722'),
+  user_id: 3,
+  name: 'Sneha',
+  email: 'sneha@gmail.com',
+  gender: 'female',
+  status: 'inactive'
+}
+
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759724'),
+  user_id: 5,
+  name: 'Priya',
+  email: 'priya@gmail.com',
+  gender: 'female',
+  status: 'inactive'
+}
+{
+  _id: ObjectId('6b2a3695cc2affa45d759725'),
+  user_id: 6,
+  name: 'Akash',
+  email: 'akash@gmail.com',
+  gender: 'male',
+  status: 'inactive'
+}
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759726'),
+  user_id: 7,
+  name: 'Neha',
+  email: 'neha@gmail.com',
+  gender: 'female',
+  status: 'active'
+}
+
+{_id: ObjectId('6b2a3695cc2affa45d759727'),
+  user_id: 8,
+  name: 'Rohit',
+  email: 'rohit@gmail.com',
+  gender: 'male',
+  status: 'inactive'
+}
+
+## deleted a documents whose status is inactive
+
+db.users.deleteMany({
+    status: "inactive"
+});
+
+o/p->{
+  acknowledged: true,
+  deletedCount: 4
+}
+
+#displaying the documents
+
+db.users.find();
+
+o/p-> {
+  _id: ObjectId('6b2a3695cc2affa45d759720'),
+  user_id: 1,
+  name: 'Prachi',
+  email: 'prachi@gmail.com',
+  gender: 'female',
+  status: 'active'
+}
+
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759721'),
+  user_id: 2,
+  name: 'Rahul',
+  email: 'rahul@gmail.com',
+  gender: 'male',
+  status: 'active'
+}
+
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759726'),
+  user_id: 7,
+  name: 'Neha',
+  email: 'neha@gmail.com',
+  gender: 'female',
+  status: 'active'
+}
+
+

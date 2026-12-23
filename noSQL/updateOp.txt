@@ -1,0 +1,200 @@
+# updating the doc with id 2 making status inactive using set
+
+db.users.updateOne(
+    { user_id: 2 },
+    {
+        $set: {
+            status: "inactive"
+        }
+    }
+);
+
+o/p->{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+#displaying the document
+
+db.users.findOne({
+    user_id: 2
+});
+
+o/p-> {
+  _id: ObjectId('6b2a3695cc2affa45d759721'),
+  user_id: 2,
+  name: 'Rahul',
+  email: 'rahul@gmail.com',
+  gender: 'male',
+  status: 'inactive'
+}
+
+# updating the doc with id 1 decreasing logincount using inc
+
+db.users.updateOne(
+    { user_id: 1 },
+    {
+        $inc: {
+            loginCount: -1
+        }
+    }
+);
+
+o/p-> {
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+# updating the doc with id 101 increasing amount by 500 using inc
+db.orders.updateOne(
+    { order_id: 101 },
+    {
+        $inc: {
+            amount: 500
+        }
+    }
+);  
+
+o/p -> {
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}  
+
+#displaying the document
+
+db.orders.findOne({ order_id: 101 });
+
+o/p -> {
+  _id: ObjectId('6b2a71dfcc2affa45d75972b'),
+  order_id: 101,
+  user_id: 1,
+  product: 'Laptop',
+  amount: 55500,
+  status: 'Delivered'
+}
+
+#inserting skills using push
+db.users.updateOne(
+    { user_id: 1 },
+    {
+        $push: {
+            skills: "JavaScript"
+        }
+    }
+);
+
+ o/p -> { acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+
+#displaying the document
+
+db.users.findOne({ user_id: 1 });
+
+
+ o/p -> { _id: ObjectId('6b2a3695cc2affa45d759720'),
+  user_id: 1,
+  name: 'Prachi',
+  email: 'prachi@gmail.com',
+  gender: 'female',
+  status: 'active',
+  loginCount: -1,
+  skills: [
+    'JavaScript'
+  ]
+}
+
+multiple skills pushed using push and each
+db.users.updateOne(
+    { user_id: 1 },
+    {
+        $push: {
+            skills: {
+                $each: ["React", "MongoDB", "Node.js"]
+            }
+        }
+    }
+);
+
+o/p-> {
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}  
+
+#displaying the document
+
+db.users.findOne({ user_id: 1 });  
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759720'),
+  user_id: 1,
+  name: 'Prachi',
+  email: 'prachi@gmail.com',
+  gender: 'female',
+  status: 'active',
+  loginCount: -1,
+  skills: [
+    'JavaScript',
+    'React',
+    'MongoDB',
+    'Node.js'
+  ]
+}
+
+#removing the skills using pull
+
+db.users.updateOne(
+    { user_id: 1 },
+    {
+        $pull: {
+            skills: {
+                $in: ["HTML", "React"]
+            }
+        }
+    }
+);  
+
+o/p->
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}   
+
+
+#displaying the document
+
+db.users.findOne({ user_id: 1 }); 
+
+o/p-> {
+  _id: ObjectId('6b2a3695cc2affa45d759720'),
+  user_id: 1,
+  name: 'Prachi',
+  email: 'prachi@gmail.com',
+  gender: 'female',
+  status: 'active',
+  loginCount: -1,
+  skills: [
+    'JavaScript',
+    'MongoDB',
+    'Node.js'
+  ]
+}

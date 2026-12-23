@@ -1,0 +1,145 @@
+$match
+db.Students.aggregate([
+  {
+    $match: {
+      department: "CSE"
+    }
+  }
+])
+
+db.Students.aggregate([
+  {
+    $match: {
+      marks: { $gt: 80 }
+    }
+  }
+])
+
+db.Students.aggregate([
+  {
+    $match: {
+      department: "CSE",
+      status: "Active"
+    }
+  }
+])
+
+//$group
+
+db.Students.aggregate([
+  {
+    $group: {
+      _id: "$department",
+      totalStudents: { $sum: 1 }
+    }
+  }
+])
+
+db.Students.aggregate([
+  {
+    $group: {
+      _id: "$department",
+      averageMarks: {
+        $avg: "$marks"
+      }
+    }
+  }
+])
+
+db.Students.aggregate([
+  {
+    $group: {
+      _id: "$department",
+      highestMarks: {
+        $max: "$marks"
+      }
+    }
+  }
+])
+
+db.Students.aggregate([
+  {
+    $group: {
+      _id: "$department",
+      lowestMarks: {
+        $min: "$marks"
+      }
+    }
+  }
+])
+
+db.Students.aggregate([
+  {
+    $group: {
+      _id: "$department",
+      totalMarks: {
+        $sum: "$marks"
+      }
+    }
+  }
+])
+
+//$project
+db.Students.aggregate([
+  {
+    $project: {
+      name: 1,
+      marks: 1,
+      _id: 0
+    }
+  }
+])
+
+db.Students.aggregate([
+  {
+    $project: {
+      age: 0
+    }
+  }
+])
+
+db.Students.aggregate([
+  {
+    $project: {
+      name: 1,
+      marks: 1,
+      result: {
+        $cond: [
+          { $gte: ["$marks", 40] },
+          "Pass",
+          "Fail"
+        ]
+      },
+      _id: 0
+    }
+  }
+])
+
+//Combining $match, $group and $project
+db.Students.aggregate([
+  {
+    $match: {
+      department: "CSE",
+      marks: { $gt: 70 }
+    }
+  },
+  {
+    $group: {
+      _id: "$department",
+      averageMarks: {
+        $avg: "$marks"
+      },
+      totalStudents: {
+        $sum: 1
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      department: "$_id",
+      averageMarks: 1,
+      totalStudents: 1
+    }
+  }
+])
