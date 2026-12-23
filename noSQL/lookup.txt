@@ -1,0 +1,251 @@
+added documents in collection orders using insertMany
+db.orders.insertMany([
+    {
+        order_id: 101,
+        user_id: 1,
+        product: "Laptop",
+        amount: 55000,
+        status: "Delivered"
+    },
+    {
+        order_id: 102,
+        user_id: 2,
+        product: "Mobile",
+        amount: 20000,
+        status: "Pending"
+    },
+    {
+        order_id: 103,
+        user_id: 1,
+        product: "Headphones",
+        amount: 2000,
+        status: "Delivered"
+    },
+    {
+        order_id: 104,
+        user_id: 4,
+        product: "Keyboard",
+        amount: 1500,
+        status: "Shipped"
+    }
+]);
+
+o/p -> {
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2a71dfcc2affa45d75972b'),
+    '1': ObjectId('6b2a71dfcc2affa45d75972c'),
+    '2': ObjectId('6b2a71dfcc2affa45d75972d'),
+    '3': ObjectId('6b2a71dfcc2affa45d75972e')
+  }
+}
+
+# using lookup to join orders and users collection
+db.users.aggregate([
+    {
+        $lookup: {
+            from: "orders",
+            localField: "user_id",
+            foreignField: "user_id",
+            as: "user_orders"
+        }
+    }
+]);
+
+
+o/p -> {
+  _id: ObjectId('6b2a3695cc2affa45d759720'),
+  user_id: 1,
+  name: 'Prachi',
+  email: 'prachi@gmail.com',
+  gender: 'female',
+  status: 'active',
+  user_orders: [
+    {
+      _id: ObjectId('6b2a71dfcc2affa45d75972b'),
+      order_id: 101,
+      user_id: 1,
+      product: 'Laptop',
+      amount: 55000,
+      status: 'Delivered'
+    },
+    {
+      _id: ObjectId('6b2a71dfcc2affa45d75972d'),
+      order_id: 103,
+      user_id: 1,
+      product: 'Headphones',
+      amount: 2000,
+      status: 'Delivered'
+    }
+  ]
+}
+{
+  _id: ObjectId('6b2a3695cc2affa45d759721'),
+  user_id: 2,
+  name: 'Rahul',
+  email: 'rahul@gmail.com',
+  gender: 'male',
+  status: 'active',
+  user_orders: [
+    {
+      _id: ObjectId('6b2a71dfcc2affa45d75972c'),
+      order_id: 102,
+      user_id: 2,
+      product: 'Mobile',
+      amount: 20000,
+      status: 'Pending'
+    }
+  ]
+}
+{
+  _id: ObjectId('6b2a3695cc2affa45d759722'),
+  user_id: 3,
+  name: 'Sneha',
+  email: 'sneha@gmail.com',
+  gender: 'female',
+  status: 'inactive',
+  user_orders: []
+}
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759723'),
+  user_id: 4,
+  name: 'Amit',
+  email: 'amit@gmail.com',
+  gender: 'male',
+  status: 'active',
+  user_orders: [
+    {
+      _id: ObjectId('6b2a71dfcc2affa45d75972e'),
+      order_id: 104,
+      user_id: 4,
+      product: 'Keyboard',
+      amount: 1500,
+      status: 'Shipped'
+    }
+  ]
+}
+
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759724'),
+  user_id: 5,
+  name: 'Priya',
+  email: 'priya@gmail.com',
+  gender: 'female',
+  status: 'inactive',
+  user_orders: []
+}
+ { _id: ObjectId('6b2a3695cc2affa45d759725'),
+  user_id: 6,
+  name: 'Akash',
+  email: 'akash@gmail.com',
+  gender: 'male',
+  status: 'inactive',
+  user_orders: []
+}
+ { _id: ObjectId('6b2a3695cc2affa45d759726'),
+  user_id: 7,
+  name: 'Neha',
+  email: 'neha@gmail.com',
+  gender: 'female',
+  status: 'active',
+  user_orders: []
+}{
+  _id: ObjectId('6b2a3695cc2affa45d759727'),
+  user_id: 8,
+  name: 'Rohit',
+  email: 'rohit@gmail.com',
+  gender: 'male',
+  status: 'inactive',
+  user_orders: []
+}
+
+
+# using lookup to join orders and users collection and unwind to create separate documents for each array element
+db.users.aggregate([
+    {
+        $lookup: {
+            from: "orders",
+            localField: "user_id",
+            foreignField: "user_id",
+            as: "user_orders"
+        }
+    },
+    {
+        $unwind: "$user_orders"
+    }
+]);
+
+
+o/p->{
+  _id: ObjectId('6b2a3695cc2affa45d759720'),
+  user_id: 1,
+  name: 'Prachi',
+  email: 'prachi@gmail.com',
+  gender: 'female',
+  status: 'active',
+  user_orders: {
+    _id: ObjectId('6b2a71dfcc2affa45d75972b'),
+    order_id: 101,
+    user_id: 1,
+    product: 'Laptop',
+    amount: 55000,
+    status: 'Delivered'
+  }
+}
+
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759720'),
+  user_id: 1,
+  name: 'Prachi',
+  email: 'prachi@gmail.com',
+  gender: 'female',
+  status: 'active',
+  user_orders: {
+    _id: ObjectId('6b2a71dfcc2affa45d75972d'),
+    order_id: 103,
+    user_id: 1,
+    product: 'Headphones',
+    amount: 2000,
+    status: 'Delivered'
+  }
+}
+
+
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759721'),
+  user_id: 2,
+  name: 'Rahul',
+  email: 'rahul@gmail.com',
+  gender: 'male',
+  status: 'active',
+  user_orders: {
+    _id: ObjectId('6b2a71dfcc2affa45d75972c'),
+    order_id: 102,
+    user_id: 2,
+    product: 'Mobile',
+    amount: 20000,
+    status: 'Pending'
+  }
+}
+
+
+{
+  _id: ObjectId('6b2a3695cc2affa45d759723'),
+  user_id: 4,
+  name: 'Amit',
+  email: 'amit@gmail.com',
+  gender: 'male',
+  status: 'active',
+  user_orders: {
+    _id: ObjectId('6b2a71dfcc2affa45d75972e'),
+    order_id: 104,
+    user_id: 4,
+    product: 'Keyboard',
+    amount: 1500,
+    status: 'Shipped'
+  }
+}
