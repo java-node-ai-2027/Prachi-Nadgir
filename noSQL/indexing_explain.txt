@@ -1,0 +1,258 @@
+#without index
+
+db.users.find({
+    status: "active"
+}).explain("executionStats")  
+
+
+o/p -> {
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'exampleDB.users',
+    parsedQuery: {
+      status: {
+        '$eq': 'active'
+      }
+    },
+    indexFilterSet: false,
+    queryHash: '5D6543D9',
+    planCacheShapeHash: '5D6543D9',
+    planCacheKey: '405CB45D',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: {
+        status: {
+          '$eq': 'active'
+        }
+      },
+      direction: 'forward'
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 4,
+    executionTimeMillis: 0,
+    totalKeysExamined: 0,
+    totalDocsExamined: 8,
+    executionStages: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: {
+        status: {
+          '$eq': 'active'
+        }
+      },
+      nReturned: 4,
+      executionTimeMillisEstimate: 0,
+      works: 9,
+      advanced: 4,
+      needTime: 4,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      direction: 'forward',
+      docsExamined: 8
+    }
+  },
+  queryShapeHash: '751C9A1880C693E8C5F6B903B723838BD597301E1DA12716A6E1738E959305D0',
+  command: {
+    find: 'users',
+    filter: {
+      status: 'active'
+    },
+    '$db': 'exampleDB'
+  },
+  serverInfo: {
+    host: 'ac-8vd1twx-shard-00-02.xtj5wfo.mongodb.net',
+    port: 27017,
+    version: '8.0.40-patch-1d3ae863dea',
+    gitVersion: '1d3ae863dea46d2cad292b19394d18adfdd4c7cd'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797934918, i: 28 }),
+    signature: {
+      hash: Binary.createFromBase64('aK8uyWersC5PZTCfKSGLGBSCuP0=', 0),
+      keyId: Long('7681031542646243342')
+    }
+  },
+  operationTime: Timestamp({ t: 1797934918, i: 28 })
+}
+
+#with index
+
+db.users.createIndex({status:1});
+
+o/p-> status_1
+
+db.users.getIndexes()
+
+o/p -> [
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { status: 1 }, name: 'status_1' }
+]
+
+db.users.find({
+    status: "active"
+}).explain("executionStats")
+
+o/p -> {
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'exampleDB.users',
+    parsedQuery: {
+      status: {
+        '$eq': 'active'
+      }
+    },
+    indexFilterSet: false,
+    queryHash: '5D6543D9',
+    planCacheShapeHash: '5D6543D9',
+    planCacheKey: 'BA4EE208',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: {
+          status: 1
+        },
+        indexName: 'status_1',
+        isMultiKey: false,
+        multiKeyPaths: {
+          status: []
+        },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          status: [
+            '["active", "active"]'
+          ]
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 4,
+    executionTimeMillis: 1,
+    totalKeysExamined: 4,
+    totalDocsExamined: 4,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 4,
+      executionTimeMillisEstimate: 0,
+      works: 5,
+      advanced: 4,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      docsExamined: 4,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 4,
+        executionTimeMillisEstimate: 0,
+        works: 5,
+        advanced: 4,
+        needTime: 0,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        keyPattern: {
+          status: 1
+        },
+        indexName: 'status_1',
+        isMultiKey: false,
+        multiKeyPaths: {
+          status: []
+        },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          status: [
+            '["active", "active"]'
+          ]
+        },
+        keysExamined: 4,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0
+      }
+    }
+  },
+  queryShapeHash: '751C9A1880C693E8C5F6B903B723838BD597301E1DA12716A6E1738E959305D0',
+  command: {
+    find: 'users',
+    filter: {
+      status: 'active'
+    },
+    '$db': 'exampleDB'
+  },
+  serverInfo: {
+    host: 'ac-8vd1twx-shard-00-02.xtj5wfo.mongodb.net',
+    port: 27017,
+    version: '8.0.40-patch-1d3ae863dea',
+    gitVersion: '1d3ae863dea46d2cad292b19394d18adfdd4c7cd'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797935376, i: 2 }),
+    signature: {
+      hash: Binary.createFromBase64('DjZT71fEGO7z7TpgDI3KvTCgKVE=', 0),
+      keyId: Long('7681031542646243342')
+    }
+  },
+  operationTime: Timestamp({ t: 1797935376, i: 2 })
+}
+
+
+
